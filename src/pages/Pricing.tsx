@@ -34,7 +34,7 @@ const pricingTiers = [
   },
   {
     title: "Commercial EPC",
-    price: "From £175",
+    price: "From £235 plus VAT",
     description: "For commercial property owners for new tenancies, sale or refinance.",
     features: [
       "Full property assessment",

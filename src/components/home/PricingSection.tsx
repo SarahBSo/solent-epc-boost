@@ -39,7 +39,7 @@ const pricingOptions = [
   },
   {
     title: "Commercial EPC",
-    price: "From £175",
+    price: "From £235 plus VAT",
     description: "For commercial property owners — sale, new tenancy or refurbishment",
     features: [
       "Full non-domestic assessment",

@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     question: "Do you do commercial EPCs?",
-    answer: "Yes. We assess shops, offices, industrial units and other non-domestic properties. A commercial EPC is required when selling, letting or making major changes to a building. Pricing starts from £175 — contact us for a quote.",
+    answer: "Yes. We assess shops, offices, industrial units and other non-domestic properties. A commercial EPC is required when selling, letting or making major changes to a building. Pricing starts from £235 plus VAT. Contact us for a quote.",
   },
   {
     question: "What's the minimum EPC rating for rental properties?",
