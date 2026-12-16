@@ -68,7 +68,7 @@ export function HeroSection() {
                 src={heroImage}
                 alt="Solent EPC assessor on site for a commercial EPC in the New Forest"
                 className="w-full h-auto object-cover aspect-[4/3]"
-                fetchPriority="high"
+                {...{ fetchpriority: "high" }}
                 decoding="async"
                 width="1600"
                 height="1200"

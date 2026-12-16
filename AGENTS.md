@@ -7,3 +7,4 @@
 - The Elmhurst badge is rendered only by `src/pages/ResidentialEPCLymington.tsx`; shared sections must not include it.
 - Structured data lives only in `index.html`; pages never add JSON-LD through Helmet. Why: the owner wants one block for Google to read.
 - Shared commercial FAQ items are exported as `faqs` from `src/components/home/FAQSection.tsx`, and the fire accreditation labels as `accreditations` from `src/components/FireSafetyBlock.tsx`. Why: other pages reuse the same wording.
+- Town-page shared wording stays in the `LocationPage` template; only the town name, region, intro, reason descriptions and areasCovered list vary in its data. Why: 18 commercial pages stay consistent without identical local introductions.

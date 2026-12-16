@@ -1,510 +1,256 @@
+import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
+import { Check, Clock, FileCheck, Flame, MapPin, type LucideIcon } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { Link, useParams } from "react-router-dom";
-import { Check, MapPin, Clock, Shield, FileCheck, Calendar, Users, Home, Zap } from "lucide-react";
-import { Helmet } from "react-helmet-async";
-import { LucideIcon } from "lucide-react";
-import { useEffect } from "react";
-
-interface WhyChooseItem {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-}
+import { contact } from "@/lib/contact";
 
 interface LocationData {
   name: string;
   region: string;
-  hero: {
-    title: string;
-    subtitle: string;
-    body: string;
-  };
   intro: string;
-  whyChoose: WhyChooseItem[];
-  whatWeCheck: string[];
-  deliveryTime: string;
+  whyChoose: [string, string, string, string];
   areasCovered: string[];
-  ctaTitle: string;
-  seo: {
-    title: string;
-    description: string;
-  };
 }
 
 const locationData: Record<string, LocationData> = {
   lymington: {
     name: "Lymington",
     region: "New Forest",
-    hero: {
-      title: "EPC in Lymington – Local Accredited Assessor",
-      subtitle: "Fast, friendly and compliant EPC assessments for sellers, landlords and agents.",
-      body: "Same-day EPC certificates available across Lymington and surrounding areas.",
-    },
-    intro: "Solent EPC provides reliable and accredited EPC assessments across Lymington. Whether you're selling, renting or updating compliance, we deliver quick turnaround and clear guidance every step of the way.",
+    intro: "We carry out commercial EPCs in Lymington for sales, lettings, changes of use and completed building work, from our local base in the town. If you're letting, the rating must currently be E or better.",
     whyChoose: [
-      { icon: MapPin, title: "Local assessor", description: "Based near Lymington" },
-      { icon: Clock, title: "Same-day certificates", description: "Fast turnaround" },
-      { icon: Shield, title: "Fixed Pricing", description: "Transparent costs" },
-      { icon: Users, title: "Trusted Service", description: "By landlords and agents" },
+      "Priced on floor area and use",
+      "Generally lodged and emailed in 48 hours",
+      "One team for both assessments",
+      "Our local base is in Lymington",
     ],
-    whatWeCheck: [
-      "Insulation levels",
-      "Heating system efficiency",
-      "Glazing type",
-      "Property construction",
-      "Lighting efficiency",
-      "Energy-saving features",
-    ],
-    deliveryTime: "Most EPC certificates in Lymington are completed and emailed the same day, and added to the EPC Register shortly after the assessment.",
     areasCovered: ["Lymington Town Centre", "Pennington", "Buckland", "Woodside", "Boldre", "Everton", "Lower Pennington"],
-    ctaTitle: "Ready to Book Your Lymington EPC?",
-    seo: {
-      title: "EPC in Lymington | Local EPC Assessor | Solent EPC",
-      description: "Need an EPC in Lymington? Solent EPC provides fast, accredited EPC assessments with same-day certificates for sellers, landlords and agents. Get a quote today.",
-    },
   },
   "new-milton": {
     name: "New Milton",
     region: "New Forest",
-    hero: {
-      title: "EPC in New Milton – Fast Local Assessments",
-      subtitle: "Same-day EPC certificates for landlords, sellers and agents.",
-      body: "Solent EPC provides quick, accurate energy assessments across New Milton and Barton-on-Sea.",
-    },
-    intro: "If you need a reliable EPC in New Milton, Solent EPC offers flexible appointments, fixed pricing and fast turnaround times.",
+    intro: "Our Lymington team provides commercial EPCs in New Milton for buildings being sold, let, converted or newly completed. For lettings, the current minimum rating is E unless an exemption is registered.",
     whyChoose: [
-      { icon: Clock, title: "Same-day certificates", description: "Fast delivery" },
-      { icon: Shield, title: "Accredited Assessor", description: "Friendly service" },
-      { icon: Calendar, title: "Flexible Appointments", description: "To suit you" },
-      { icon: Users, title: "Ideal for Agents", description: "Landlords welcome" },
+      "Know the cost before we book",
+      "Usually with you within 48 hours",
+      "Ask for both services together",
+      "Visits from our Lymington team",
     ],
-    whatWeCheck: [
-      "Heating efficiency",
-      "Loft insulation",
-      "Wall construction",
-      "Windows and glazing",
-      "Lighting",
-      "Energy-saving features",
-    ],
-    deliveryTime: "Most EPCs in New Milton are delivered within hours of the assessment and immediately ready for use in property listings.",
     areasCovered: ["New Milton", "Barton-on-Sea", "Ashley", "Walkford", "Bashley", "Wootton"],
-    ctaTitle: "Book your EPC in New Milton Today",
-    seo: {
-      title: "EPC in New Milton | Accredited EPC Assessor | Solent EPC",
-      description: "Need an EPC in New Milton or Barton-on-Sea? Solent EPC provides fast, friendly and accredited EPC certificates with same-day delivery. Get your quote today.",
-    },
   },
   christchurch: {
     name: "Christchurch",
     region: "Dorset",
-    hero: {
-      title: "EPC in Christchurch – Fast, Friendly Assessments",
-      subtitle: "Accredited domestic EPCs with same-day certificate delivery.",
-      body: "Solent EPC covers Christchurch, Highcliffe and surrounding areas.",
-    },
-    intro: "We provide accurate and efficient EPC assessments for Christchurch homeowners, landlords and estate agents needing fast compliance.",
+    intro: "Solent EPC covers Christchurch with commercial assessments for sales, new lettings, changes of use and finished projects. We travel from Lymington, and rented premises currently need an EPC rating of E or better.",
     whyChoose: [
-      { icon: Calendar, title: "Flexible Appointments", description: "Work around you" },
-      { icon: Clock, title: "Same-Day Results", description: "Quick turnaround" },
-      { icon: FileCheck, title: "Clear Reporting", description: "Easy to understand" },
-      { icon: Users, title: "Trusted Service", description: "By agents and landlords" },
+      "A clear price before the visit",
+      "Generally emailed within 48 hours",
+      "Fire safety support for your project",
+      "Covering Christchurch from Lymington",
     ],
-    whatWeCheck: [
-      "Insulation performance",
-      "Heating and boiler",
-      "Glazing type",
-      "Wall and roof structure",
-      "Lighting energy use",
-    ],
-    deliveryTime: "Most EPCs in Christchurch are delivered the same day and uploaded promptly to the EPC Register.",
     areasCovered: ["Christchurch Town", "Highcliffe", "Mudeford", "Burton", "Somerford", "Stanpit"],
-    ctaTitle: "Need an EPC in Christchurch?",
-    seo: {
-      title: "EPC in Christchurch | Same-Day EPC Certificate | Solent EPC",
-      description: "Fast, accredited EPC assessments in Christchurch, Highcliffe and Mudeford. Same-day certificates available. Request your quote now.",
-    },
   },
   highcliffe: {
     name: "Highcliffe",
     region: "Dorset",
-    hero: {
-      title: "EPC in Highcliffe – Local EPC Certificates",
-      subtitle: "Fast, accredited assessments for sales, rentals and compliance.",
-      body: "Solent EPC serves Highcliffe and the surrounding coastal area with same-day EPC results.",
-    },
-    intro: "We provide straightforward, accurate EPC assessments for homeowners, landlords and holiday-let owners in Highcliffe.",
+    intro: "From our base in Lymington, we assess commercial buildings in Highcliffe for sale, letting, conversion and completed building work. If the building is being let, it currently needs a rating of at least E.",
     whyChoose: [
-      { icon: Calendar, title: "Same-Day Appointments", description: "Quick booking" },
-      { icon: Shield, title: "Accredited & Insured", description: "Full peace of mind" },
-      { icon: FileCheck, title: "Fixed Pricing", description: "No hidden costs" },
-      { icon: Home, title: "All Property Types", description: "Sales, rentals, Airbnbs" },
+      "Your quote agreed before booking",
+      "Certificates generally within 48 hours",
+      "EPC and fire assessment together",
+      "Local assessors based in Lymington",
     ],
-    whatWeCheck: [
-      "Insulation levels",
-      "Heating system",
-      "Glazing type",
-      "Lighting efficiency",
-      "Property construction",
-    ],
-    deliveryTime: "Most EPCs in Highcliffe are completed and emailed the same day.",
     areasCovered: ["Highcliffe Village", "Walkford", "Nea Meadows", "Hoburne"],
-    ctaTitle: "Book Your Highcliffe EPC Today",
-    seo: {
-      title: "EPC in Highcliffe | Local EPC Assessor | Solent EPC",
-      description: "Get a fast, accredited EPC in Highcliffe. Solent EPC provides same-day certificates for rentals, sales and holiday lets. Get your quote now.",
-    },
   },
   bournemouth: {
     name: "Bournemouth",
     region: "Dorset",
-    hero: {
-      title: "EPC in Bournemouth – Professional EPC Assessments",
-      subtitle: "Fast, accredited EPCs for landlords, sellers and agents.",
-      body: "Solent EPC offers reliable EPC inspections across Bournemouth.",
-    },
-    intro: "If you're selling or renting a home in Bournemouth, Solent EPC delivers quick, compliant EPCs with no hassle.",
+    intro: "We provide commercial EPCs across Bournemouth for property sales, new tenants, changes of use and new builds. Our assessors travel from Lymington, and the current minimum rating for letting is E.",
     whyChoose: [
-      { icon: Clock, title: "Same-day certificates", description: "Fast delivery" },
-      { icon: Shield, title: "Accredited Assessor", description: "Friendly service" },
-      { icon: Home, title: "All Property Types", description: "Flats to houses" },
-      { icon: Users, title: "Portfolio Friendly", description: "Ideal for landlords" },
+      "A price based on size and use",
+      "Generally lodged within 48 hours",
+      "One contact for EPC and fire safety",
+      "Assessments carried out from Lymington",
     ],
-    whatWeCheck: [
-      "Insulation levels",
-      "Heating efficiency",
-      "Glazing performance",
-      "Wall/roof construction",
-      "Lighting and controls",
-    ],
-    deliveryTime: "Most EPCs in Bournemouth are completed and emailed the same day.",
     areasCovered: ["Southbourne", "Boscombe", "Westbourne", "Charminster", "Pokesdown", "Winton", "Kinson"],
-    ctaTitle: "Need a Bournemouth EPC?",
-    seo: {
-      title: "EPC in Bournemouth | Same-Day EPC | Solent EPC",
-      description: "Accredited EPC assessor in Bournemouth providing same-day EPC certificates for landlords, sellers and agents. Request your quote today.",
-    },
   },
   brockenhurst: {
     name: "Brockenhurst",
     region: "New Forest",
-    hero: {
-      title: "EPC in Brockenhurst – Accredited Energy Assessments",
-      subtitle: "Fast EPCs for rural and New Forest homes.",
-      body: "Solent EPC specialises in energy assessments for Brockenhurst properties.",
-    },
-    intro: "We assess cottages, forest homes, period properties and modern builds throughout Brockenhurst.",
+    intro: "Commercial property owners in Brockenhurst can book an EPC for a sale, letting, change of use or completed project with our Lymington team. Buildings being let currently need an EPC rating of E or better.",
     whyChoose: [
-      { icon: MapPin, title: "Local Expertise", description: "New Forest specialist" },
-      { icon: Clock, title: "Same-day certificates", description: "Quick turnaround" },
-      { icon: Shield, title: "Reliable Assessor", description: "Friendly service" },
-      { icon: FileCheck, title: "Fixed Pricing", description: "Transparent costs" },
+      "Fixed cost before we arrange the visit",
+      "Your certificate generally in 48 hours",
+      "Help with EPC and fire requirements",
+      "Our team travels from Lymington",
     ],
-    whatWeCheck: [
-      "Insulation levels",
-      "Glazing type",
-      "Heating systems",
-      "Lighting efficiency",
-      "Construction materials",
-    ],
-    deliveryTime: "Most EPCs in Brockenhurst are completed and emailed the same day.",
     areasCovered: ["Brockenhurst Village", "Balmer Lawn", "Rhinefield", "Forest Park"],
-    ctaTitle: "Book Your Brockenhurst EPC",
-    seo: {
-      title: "EPC in Brockenhurst | Local New Forest EPC Assessor",
-      description: "Fast, accredited EPC assessments in Brockenhurst. Ideal for rural homes, sales and rentals. Contact Solent EPC for a quote.",
-    },
   },
-  // Additional locations with standard template
   sway: {
     name: "Sway",
     region: "New Forest",
-    hero: {
-      title: "EPC in Sway – Local Accredited Assessor",
-      subtitle: "Fast, friendly EPC assessments for New Forest properties.",
-      body: "Same-day certificates available across Sway and surrounding villages.",
-    },
-    intro: "Solent EPC provides reliable EPC assessments for homeowners and landlords in Sway. We understand the unique character of New Forest properties.",
+    intro: "Our commercial EPC service in Sway covers sales, lettings, conversions and newly finished building work. We come from Lymington, and any building being let must currently achieve at least an E rating.",
     whyChoose: [
-      { icon: MapPin, title: "Local Knowledge", description: "New Forest based" },
-      { icon: Clock, title: "Same-day certificates", description: "Fast turnaround" },
-      { icon: Shield, title: "Fully Accredited", description: "DEA registered" },
-      { icon: FileCheck, title: "Fixed Pricing", description: "No surprises" },
+      "Quote confirmed before the assessment",
+      "Certificate generally issued in 48 hours",
+      "Fire risk assessments available too",
+      "A Lymington team covering Sway",
     ],
-    whatWeCheck: ["Insulation levels", "Heating efficiency", "Glazing type", "Property construction", "Lighting", "Renewables"],
-    deliveryTime: "Most EPCs in Sway are completed and emailed the same day.",
     areasCovered: ["Sway Village", "Tiptoe", "Wootton", "Mount Pleasant"],
-    ctaTitle: "Book Your Sway EPC Today",
-    seo: {
-      title: "EPC in Sway | Local New Forest EPC Assessor | Solent EPC",
-      description: "Need an EPC in Sway? Solent EPC provides fast, accredited assessments with same-day certificates. Get your quote today.",
-    },
   },
   lyndhurst: {
     name: "Lyndhurst",
     region: "New Forest",
-    hero: {
-      title: "EPC in Lyndhurst – New Forest EPC Specialist",
-      subtitle: "Accredited energy assessments for the heart of the New Forest.",
-      body: "Same-day EPC certificates for sales, rentals and compliance.",
-    },
-    intro: "Solent EPC provides professional EPC assessments in Lyndhurst. From period cottages to modern homes, we assess all property types.",
+    intro: "We visit Lyndhurst from Lymington to carry out commercial EPCs for sales, new lettings, changes of use and completed developments. The current minimum EPC rating for a commercial letting is E.",
     whyChoose: [
-      { icon: MapPin, title: "New Forest Expert", description: "Local knowledge" },
-      { icon: Clock, title: "Same-Day Service", description: "Quick results" },
-      { icon: Shield, title: "Accredited & Insured", description: "Full peace of mind" },
-      { icon: Users, title: "Trusted Locally", description: "By agents and landlords" },
+      "Price agreed before we visit",
+      "Generally on the register in 48 hours",
+      "One firm for both assessments",
+      "Based nearby in Lymington",
     ],
-    whatWeCheck: ["Insulation levels", "Heating systems", "Glazing type", "Wall construction", "Lighting efficiency", "Energy features"],
-    deliveryTime: "Most EPCs in Lyndhurst are completed and delivered the same day.",
     areasCovered: ["Lyndhurst Village", "Bank", "Emery Down", "Swan Green"],
-    ctaTitle: "Book Your Lyndhurst EPC",
-    seo: {
-      title: "EPC in Lyndhurst | New Forest EPC Assessor | Solent EPC",
-      description: "Fast, accredited EPC assessments in Lyndhurst and the New Forest. Same-day certificates available. Get your quote today.",
-    },
   },
   totton: {
     name: "Totton",
     region: "Hampshire",
-    hero: {
-      title: "EPC in Totton – Fast Local Assessments",
-      subtitle: "Same-day EPC certificates for Hampshire properties.",
-      body: "Reliable EPC inspections across Totton, Calmore and surrounding areas.",
-    },
-    intro: "Solent EPC offers efficient EPC assessments in Totton with flexible appointments and fast certificate delivery.",
+    intro: "Book a commercial EPC in Totton for a property sale, new tenant, conversion or finished building project with Solent EPC. Our team is based in Lymington, and rented commercial premises currently need an E rating or higher.",
     whyChoose: [
-      { icon: Clock, title: "Same-day certificates", description: "Quick delivery" },
-      { icon: Calendar, title: "Flexible Booking", description: "Suits your schedule" },
-      { icon: Shield, title: "Fully Accredited", description: "DEA registered" },
-      { icon: FileCheck, title: "Fixed Pricing", description: "Transparent costs" },
+      "Fixed pricing before booking",
+      "Generally delivered within 48 hours",
+      "Add fire safety to your quote",
+      "Covering Totton from Lymington",
     ],
-    whatWeCheck: ["Insulation levels", "Heating efficiency", "Glazing type", "Wall construction", "Lighting", "Hot water system"],
-    deliveryTime: "Most EPCs in Totton are completed and emailed the same day.",
     areasCovered: ["Totton Town", "Calmore", "Testwood", "Eling", "Rushington"],
-    ctaTitle: "Book Your Totton EPC Today",
-    seo: {
-      title: "EPC in Totton | Accredited EPC Assessor | Solent EPC",
-      description: "Need an EPC in Totton? Solent EPC provides fast, accredited assessments with same-day certificate delivery. Get your quote now.",
-    },
   },
   hythe: {
     name: "Hythe",
     region: "Hampshire",
-    hero: {
-      title: "EPC in Hythe – Local Hampshire Assessor",
-      subtitle: "Fast, accredited EPCs for waterside properties.",
-      body: "Same-day certificates across Hythe, Dibden and Marchwood.",
-    },
-    intro: "Solent EPC provides reliable EPC assessments throughout Hythe and the waterside area. Quick turnaround and clear guidance.",
+    intro: "Solent EPC carries out commercial assessments in Hythe for buildings being sold, let, converted or brought into use after building work. We are based in Lymington, and the current minimum rating for letting is E.",
     whyChoose: [
-      { icon: MapPin, title: "Waterside Coverage", description: "Local assessor" },
-      { icon: Clock, title: "Same-day certificates", description: "Fast results" },
-      { icon: Shield, title: "Accredited & Insured", description: "Full peace of mind" },
-      { icon: Users, title: "Agent Friendly", description: "Trusted service" },
+      "Know your price before the visit",
+      "Your certificate, generally in 48 hours",
+      "Fire assessment with the same team",
+      "Visits arranged from Lymington",
     ],
-    whatWeCheck: ["Insulation levels", "Heating systems", "Glazing type", "Property construction", "Lighting efficiency", "Renewables"],
-    deliveryTime: "Most EPCs in Hythe are completed and emailed the same day.",
     areasCovered: ["Hythe Village", "Dibden", "Dibden Purlieu", "Marchwood", "Holbury"],
-    ctaTitle: "Book Your Hythe EPC",
-    seo: {
-      title: "EPC in Hythe | Local Hampshire EPC Assessor | Solent EPC",
-      description: "Fast, accredited EPC assessments in Hythe and the Waterside area. Same-day certificates available. Get your quote today.",
-    },
   },
   ringwood: {
     name: "Ringwood",
     region: "Hampshire",
-    hero: {
-      title: "EPC in Ringwood – Accredited Local Assessor",
-      subtitle: "Fast EPCs for properties on the New Forest border.",
-      body: "Same-day certificates across Ringwood and surrounding areas.",
-    },
-    intro: "Solent EPC offers professional EPC assessments in Ringwood with flexible appointments and same-day certificate delivery.",
+    intro: "Our Lymington-based team provides commercial EPCs in Ringwood for sales, lettings, changes of use and completed building work. If you are letting the premises, the EPC rating must currently be E or better.",
     whyChoose: [
-      { icon: MapPin, title: "Local Service", description: "Quick response" },
-      { icon: Clock, title: "Same-day certificates", description: "Fast turnaround" },
-      { icon: Shield, title: "Fully Accredited", description: "DEA registered" },
-      { icon: FileCheck, title: "Fixed Pricing", description: "No hidden fees" },
+      "A set price for your building",
+      "Register lodgement generally in 48 hours",
+      "EPC and fire safety in one quote",
+      "Our base is in Lymington",
     ],
-    whatWeCheck: ["Insulation levels", "Heating efficiency", "Glazing type", "Wall construction", "Lighting", "Energy features"],
-    deliveryTime: "Most EPCs in Ringwood are completed and emailed the same day.",
     areasCovered: ["Ringwood Town", "Poulner", "Hightown", "Ashley Heath", "St Leonards"],
-    ctaTitle: "Book Your Ringwood EPC",
-    seo: {
-      title: "EPC in Ringwood | Local EPC Assessor | Solent EPC",
-      description: "Need an EPC in Ringwood? Solent EPC provides fast, accredited assessments with same-day delivery. Get your quote today.",
-    },
   },
   "milford-on-sea": {
     name: "Milford-on-Sea",
     region: "New Forest",
-    hero: {
-      title: "EPC in Milford-on-Sea – Coastal EPC Specialist",
-      subtitle: "Fast, accredited assessments for coastal properties.",
-      body: "Same-day certificates across Milford-on-Sea and Keyhaven.",
-    },
-    intro: "Solent EPC provides reliable EPC assessments for coastal homes in Milford-on-Sea. From seafront properties to village homes.",
+    intro: "We offer commercial EPCs in Milford-on-Sea for sales, new lettings, conversions and completed new builds, with visits from our Lymington team. Commercial premises being let currently need a rating of at least E.",
     whyChoose: [
-      { icon: MapPin, title: "Coastal Expertise", description: "Local knowledge" },
-      { icon: Clock, title: "Same-day certificates", description: "Quick delivery" },
-      { icon: Shield, title: "Accredited & Insured", description: "Full coverage" },
-      { icon: Home, title: "All Property Types", description: "Sales and rentals" },
+      "Priced before we confirm the visit",
+      "Emailed to you, generally in 48 hours",
+      "Both assessments from one firm",
+      "Our assessors come from Lymington",
     ],
-    whatWeCheck: ["Insulation levels", "Heating systems", "Glazing type", "Property construction", "Lighting efficiency", "Renewables"],
-    deliveryTime: "Most EPCs in Milford-on-Sea are completed and emailed the same day.",
     areasCovered: ["Milford-on-Sea Village", "Keyhaven", "Everton", "Hordle"],
-    ctaTitle: "Book Your Milford-on-Sea EPC",
-    seo: {
-      title: "EPC in Milford-on-Sea | Coastal EPC Assessor | Solent EPC",
-      description: "Fast, accredited EPC assessments in Milford-on-Sea and Keyhaven. Same-day certificates available. Get your quote today.",
-    },
   },
   eastleigh: {
     name: "Eastleigh",
     region: "Hampshire",
-    hero: {
-      title: "EPC in Eastleigh – Professional EPC Assessments",
-      subtitle: "Fast, accredited EPCs for Hampshire properties.",
-      body: "Same-day certificates across Eastleigh and Chandlers Ford.",
-    },
-    intro: "Solent EPC offers efficient EPC assessments throughout Eastleigh with flexible appointments and quick certificate delivery.",
+    intro: "From shops and offices to units and mixed-use buildings, we carry out commercial EPCs in Eastleigh for sales, lettings and building projects. We travel from Lymington, and the current minimum EPC rating for renting is E.",
     whyChoose: [
-      { icon: Clock, title: "Same-day certificates", description: "Fast turnaround" },
-      { icon: Calendar, title: "Flexible Appointments", description: "Suits your schedule" },
-      { icon: Shield, title: "Fully Accredited", description: "DEA registered" },
-      { icon: Users, title: "Agent Friendly", description: "Portfolio discounts" },
+      "Your cost agreed before booking",
+      "Certificates generally ready in 48 hours",
+      "Fire risk assessment available with the EPC",
+      "Assessments from our Lymington base",
     ],
-    whatWeCheck: ["Insulation levels", "Heating efficiency", "Glazing type", "Wall construction", "Lighting", "Hot water system"],
-    deliveryTime: "Most EPCs in Eastleigh are completed and emailed the same day.",
     areasCovered: ["Eastleigh Town", "Chandlers Ford", "Bishopstoke", "Fair Oak", "Velmore"],
-    ctaTitle: "Book Your Eastleigh EPC",
-    seo: {
-      title: "EPC in Eastleigh | Accredited EPC Assessor | Solent EPC",
-      description: "Need an EPC in Eastleigh or Chandlers Ford? Solent EPC provides fast, accredited assessments with same-day delivery. Get your quote now.",
-    },
   },
   romsey: {
     name: "Romsey",
     region: "Hampshire",
-    hero: {
-      title: "EPC in Romsey – Local Accredited Assessor",
-      subtitle: "Fast, friendly EPCs for Test Valley properties.",
-      body: "Same-day certificates across Romsey and surrounding villages.",
-    },
-    intro: "Solent EPC provides professional EPC assessments in Romsey. From period homes to modern builds, we assess all property types.",
+    intro: "Solent EPC provides commercial EPC assessments in Romsey for property sales, new tenants, changes of use and completed work. Our assessors are based in Lymington, and commercial lettings currently require an EPC rating of E or better.",
     whyChoose: [
-      { icon: MapPin, title: "Test Valley Coverage", description: "Local assessor" },
-      { icon: Clock, title: "Same-day certificates", description: "Quick results" },
-      { icon: Shield, title: "Accredited & Insured", description: "Full peace of mind" },
-      { icon: FileCheck, title: "Fixed Pricing", description: "Transparent costs" },
+      "A confirmed price before the visit",
+      "Generally issued within 48 hours",
+      "One quote for EPC and fire safety",
+      "Romsey visits from Lymington",
     ],
-    whatWeCheck: ["Insulation levels", "Heating systems", "Glazing type", "Property construction", "Lighting efficiency", "Energy features"],
-    deliveryTime: "Most EPCs in Romsey are completed and emailed the same day.",
     areasCovered: ["Romsey Town", "North Baddesley", "Ampfield", "Braishfield", "Nursling"],
-    ctaTitle: "Book Your Romsey EPC",
-    seo: {
-      title: "EPC in Romsey | Local Hampshire EPC Assessor | Solent EPC",
-      description: "Fast, accredited EPC assessments in Romsey and Test Valley. Same-day certificates available. Get your quote today.",
-    },
   },
   southampton: {
     name: "Southampton",
     region: "Hampshire",
-    hero: {
-      title: "EPC in Southampton – Professional City Assessor",
-      subtitle: "Fast, accredited EPCs across Southampton.",
-      body: "Same-day certificates for flats, houses and HMOs.",
-    },
-    intro: "Solent EPC provides reliable EPC assessments throughout Southampton. From city centre flats to suburban family homes.",
+    intro: "We carry out commercial EPCs across Southampton for sales, lettings, conversions and new builds, as part of our coverage from Lymington. If you are renting out the building, its rating must currently be E or better.",
     whyChoose: [
-      { icon: Home, title: "All Property Types", description: "Flats to HMOs" },
-      { icon: Clock, title: "Same-day certificates", description: "Fast delivery" },
-      { icon: Shield, title: "Fully Accredited", description: "DEA registered" },
-      { icon: Users, title: "Portfolio Friendly", description: "Landlord discounts" },
+      "A fixed quote for the whole building",
+      "On the register, generally within 48 hours",
+      "Fire safety covered by the same firm",
+      "Southampton covered from Lymington",
     ],
-    whatWeCheck: ["Insulation levels", "Heating efficiency", "Glazing type", "Wall construction", "Lighting", "Communal heating"],
-    deliveryTime: "Most EPCs in Southampton are completed and emailed the same day.",
     areasCovered: ["Southampton City", "Shirley", "Bitterne", "Woolston", "Portswood", "Bassett", "Swaythling"],
-    ctaTitle: "Book Your Southampton EPC",
-    seo: {
-      title: "EPC in Southampton | City EPC Assessor | Solent EPC",
-      description: "Accredited EPC assessor in Southampton providing same-day certificates for landlords, sellers and agents. Request your quote today.",
-    },
   },
   poole: {
     name: "Poole",
     region: "Dorset",
-    hero: {
-      title: "EPC in Poole – Professional Coastal Assessor",
-      subtitle: "Fast, accredited EPCs for Poole properties.",
-      body: "Same-day certificates across Poole and Sandbanks.",
-    },
-    intro: "Solent EPC offers efficient EPC assessments throughout Poole. From harbour-side apartments to family homes.",
+    intro: "Our commercial EPC service in Poole covers buildings for sale, new lettings, changes of use and completed developments. The assessment is carried out by our Lymington team, and the current minimum rating for a commercial let is E.",
     whyChoose: [
-      { icon: Clock, title: "Same-day certificates", description: "Quick turnaround" },
-      { icon: Shield, title: "Accredited Assessor", description: "Friendly service" },
-      { icon: Home, title: "All Property Types", description: "Flats to houses" },
-      { icon: Users, title: "Agent Friendly", description: "Trusted locally" },
+      "Price confirmed before the assessment",
+      "Certificates generally sent in 48 hours",
+      "Ask us about both assessments",
+      "Poole assessments from Lymington",
     ],
-    whatWeCheck: ["Insulation levels", "Heating efficiency", "Glazing type", "Wall construction", "Lighting", "Hot water system"],
-    deliveryTime: "Most EPCs in Poole are completed and emailed the same day.",
     areasCovered: ["Poole Town", "Canford Cliffs", "Parkstone", "Branksome", "Sandbanks", "Lilliput"],
-    ctaTitle: "Book Your Poole EPC",
-    seo: {
-      title: "EPC in Poole | Coastal EPC Assessor | Solent EPC",
-      description: "Need an EPC in Poole? Solent EPC provides fast, accredited assessments with same-day delivery. Get your quote today.",
-    },
   },
   ferndown: {
     name: "Ferndown",
     region: "Dorset",
-    hero: {
-      title: "EPC in Ferndown – Local Accredited Assessor",
-      subtitle: "Fast, friendly EPCs for East Dorset properties.",
-      body: "Same-day certificates across Ferndown and surrounding areas.",
-    },
-    intro: "Solent EPC provides reliable EPC assessments in Ferndown with flexible appointments and quick certificate delivery.",
+    intro: "We assess commercial buildings in Ferndown for sales, lettings, conversions and completed building projects. Based in Lymington, we provide the EPC you need, with rented premises currently requiring a rating of at least E.",
     whyChoose: [
-      { icon: MapPin, title: "East Dorset Coverage", description: "Local assessor" },
-      { icon: Clock, title: "Same-day certificates", description: "Fast results" },
-      { icon: Shield, title: "Accredited & Insured", description: "Full peace of mind" },
-      { icon: FileCheck, title: "Fixed Pricing", description: "No hidden fees" },
+      "Fixed quote before we book the visit",
+      "Your EPC generally within 48 hours",
+      "Fire risk assessment from the same team",
+      "Our team is based in Lymington",
     ],
-    whatWeCheck: ["Insulation levels", "Heating systems", "Glazing type", "Property construction", "Lighting efficiency", "Energy features"],
-    deliveryTime: "Most EPCs in Ferndown are completed and emailed the same day.",
     areasCovered: ["Ferndown Town", "West Moors", "Longham", "Hampreston", "Trickett's Cross"],
-    ctaTitle: "Book Your Ferndown EPC",
-    seo: {
-      title: "EPC in Ferndown | Local Dorset EPC Assessor | Solent EPC",
-      description: "Fast, accredited EPC assessments in Ferndown and East Dorset. Same-day certificates available. Get your quote today.",
-    },
   },
   wimborne: {
     name: "Wimborne",
     region: "Dorset",
-    hero: {
-      title: "EPC in Wimborne – Accredited Local Assessor",
-      subtitle: "Fast EPCs for Wimborne Minster properties.",
-      body: "Same-day certificates across Wimborne and surrounding villages.",
-    },
-    intro: "Solent EPC provides professional EPC assessments in Wimborne. From period properties to modern builds.",
+    intro: "Solent EPC visits Wimborne for commercial EPCs needed for a sale, letting, change of use or finished new build. Our team is based in Lymington, and the current minimum EPC rating for commercial lettings is E.",
     whyChoose: [
-      { icon: MapPin, title: "Local Service", description: "Quick response" },
-      { icon: Clock, title: "Same-day certificates", description: "Fast turnaround" },
-      { icon: Shield, title: "Fully Accredited", description: "DEA registered" },
-      { icon: Users, title: "Trusted Locally", description: "By agents and landlords" },
+      "Agree the price before we attend",
+      "Generally registered within 48 hours",
+      "One contact for the EPC and fire safety",
+      "Covering Wimborne from Lymington",
     ],
-    whatWeCheck: ["Insulation levels", "Heating efficiency", "Glazing type", "Wall construction", "Lighting", "Hot water system"],
-    deliveryTime: "Most EPCs in Wimborne are completed and emailed the same day.",
     areasCovered: ["Wimborne Minster", "Colehill", "Merley", "Canford Magna", "Pamphill"],
-    ctaTitle: "Book Your Wimborne EPC",
-    seo: {
-      title: "EPC in Wimborne | Local Dorset EPC Assessor | Solent EPC",
-      description: "Need an EPC in Wimborne? Solent EPC provides fast, accredited assessments with same-day delivery. Get your quote today.",
-    },
   },
 };
+
+const whatWeCheck = [
+  "Building fabric and insulation",
+  "Heating, cooling and ventilation",
+  "Hot water",
+  "Lighting and lighting controls",
+  "Glazing",
+  "How each area of the building is used",
+];
+
+const whyChooseItems: { icon: LucideIcon; title: string }[] = [
+  { icon: FileCheck, title: "Fixed quote first" },
+  { icon: Clock, title: "Certificates within 48 hours" },
+  { icon: Flame, title: "Fire risk assessors too" },
+  { icon: MapPin, title: "Based in Lymington" },
+];
+
+const h2 = "text-2xl sm:text-3xl font-heading font-bold text-accent mb-4";
 
 const LocationPage = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -525,28 +271,45 @@ const LocationPage = () => {
     return (
       <Layout>
         <Helmet>
-          <title>Area Not Found | Solent EPC</title>
+          <title>Area not found | Solent EPC</title>
         </Helmet>
         <div className="section-padding container-section text-center">
-          <h1 className="text-3xl font-heading font-bold text-accent mb-4">Area Not Found</h1>
+          <h1 className="text-3xl font-heading font-bold text-accent mb-4">Area not found</h1>
           <p className="text-muted-foreground mb-8">We couldn't find information for this area.</p>
           <Button asChild variant="hero">
-            <Link to="/areas">View All Areas</Link>
+            <Link to="/areas">View all areas</Link>
           </Button>
         </div>
       </Layout>
     );
   }
 
+  const faqs = [
+    {
+      question: `How much is a commercial EPC in ${location.name}?`,
+      answer: "From £235 plus VAT, depending on floor area and use. We give you a fixed quote before we book.",
+    },
+    {
+      question: "How quickly will I get the certificate?",
+      answer: "Generally within 48 hours of the visit, lodged on the government register and emailed to you.",
+    },
+    {
+      question: "Do I need a fire risk assessment as well?",
+      answer: "If the premises are used for work, open to the public or have shared areas, yes. We can quote for both together.",
+    },
+  ];
+
   return (
     <Layout>
       <Helmet>
-        <title>{location.seo.title}</title>
-        <meta name="description" content={location.seo.description} />
+        <title>{`Commercial EPC ${location.name} | Solent EPC`}</title>
+        <meta
+          name="description"
+          content={`Commercial EPCs in ${location.name} from £235 plus VAT. For sale, letting, change of use and new builds. Fire risk assessments available too.`}
+        />
         <link rel="canonical" href={`https://solentepc.co.uk/epc/${slug}`} />
       </Helmet>
 
-      {/* Hero Section */}
       <section className="section-padding bg-card">
         <div className="container-section">
           <div className="max-w-3xl">
@@ -555,64 +318,79 @@ const LocationPage = () => {
               <span className="font-medium">{location.region}</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-accent mb-4">
-              {location.hero.title}
+              Commercial EPCs in {location.name}
             </h1>
             <p className="text-xl font-medium text-foreground mb-2">
-              {location.hero.subtitle}
+              For shops, offices, units, mixed-use buildings and conversions in {location.name}.
             </p>
             <p className="text-lg text-muted-foreground mb-8">
-              {location.hero.body}
+              From £235 plus VAT, with certificates generally within 48 hours.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button asChild variant="hero" size="xl">
-                <a href="#book">Get Quote</a>
+                <a href="#book">Get a quote</a>
               </Button>
               <Button asChild variant="hero-outline" size="xl">
-                <a href="tel:+447471571223">Call for Availability</a>
+                <a href={contact.phoneHref}>Call {contact.phoneDisplay}</a>
               </Button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Intro Text Section */}
       <section className="section-padding bg-muted">
         <div className="container-section">
           <div className="max-w-3xl">
-            <p className="text-lg text-foreground leading-relaxed">
-              {location.intro}
+            <p className="text-lg text-foreground leading-relaxed mb-4">{location.intro}</p>
+            <p className="text-foreground">
+              Read about our <Link to="/commercial-epc" className="text-primary font-bold underline underline-offset-4">commercial EPC assessments</Link>, or <Link to="/contact" className="text-primary font-bold underline underline-offset-4">ask for a fixed quote</Link>.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Why Choose Us - Card Grid */}
+      <section className="py-12 md:py-16 bg-card">
+        <div className="container-section">
+          <div className="max-w-4xl mx-auto rounded-xl border-l-4 border-fire bg-muted p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6">
+            <div className="w-12 h-12 rounded-lg bg-fire flex items-center justify-center flex-shrink-0">
+              <Flame className="w-6 h-6 text-fire-foreground" />
+            </div>
+            <div className="flex-1">
+              <h2 className="text-xl sm:text-2xl font-heading font-bold text-accent mb-2">
+                Building work in {location.name}?
+              </h2>
+              <p className="text-foreground">
+                Converting, refitting or changing the use of a building in {location.name}? We're fire risk assessors too, so we can help with fire safety before the work starts and have your fire risk assessment ready for opening.
+              </p>
+            </div>
+            <Button asChild variant="fire" size="lg" className="flex-shrink-0">
+              <Link to="/conversions-and-refurbs">EPCs and fire safety for building projects</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
       <section className="section-padding bg-card">
         <div className="container-section">
-          <h2 className="text-2xl sm:text-3xl font-heading font-bold text-accent mb-8">
-            Why Choose Solent EPC in {location.name}?
-          </h2>
+          <h2 className={`${h2} mb-8`}>Why use Solent EPC in {location.name}</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {location.whyChoose.map((item) => (
+            {whyChooseItems.map((item, index) => (
               <div key={item.title} className="bg-muted rounded-xl p-6 shadow-card hover:shadow-card-hover transition-shadow">
                 <item.icon className="w-10 h-10 text-primary mb-4" />
                 <h3 className="font-heading font-semibold text-accent mb-1">{item.title}</h3>
-                <p className="text-sm text-muted-foreground">{item.description}</p>
+                <p className="text-sm text-muted-foreground">{location.whyChoose[index]}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* What We Check - List */}
       <section className="section-padding bg-muted">
         <div className="container-section">
           <div className="max-w-3xl">
-            <h2 className="text-2xl sm:text-3xl font-heading font-bold text-accent mb-6">
-              What We Check
-            </h2>
+            <h2 className={`${h2} mb-6`}>What a commercial EPC looks at</h2>
             <div className="grid sm:grid-cols-2 gap-3">
-              {location.whatWeCheck.map((item) => (
+              {whatWeCheck.map((item) => (
                 <div key={item} className="flex items-center gap-3 bg-card rounded-lg p-4 shadow-sm">
                   <Check className="w-5 h-5 text-secondary flex-shrink-0" />
                   <span className="font-medium text-foreground">{item}</span>
@@ -623,20 +401,17 @@ const LocationPage = () => {
         </div>
       </section>
 
-      {/* Delivery Time - Text Block */}
       <section className="section-padding bg-card">
         <div className="container-section">
           <div className="max-w-3xl">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0">
-                <Zap className="w-6 h-6 text-secondary" />
+                <Clock className="w-6 h-6 text-secondary" />
               </div>
               <div>
-                <h2 className="text-xl font-heading font-bold text-accent mb-2">
-                  Same-Day Certificate Delivery
-                </h2>
+                <h2 className="text-xl font-heading font-bold text-accent mb-2">Your commercial EPC certificate</h2>
                 <p className="text-foreground">
-                  {location.deliveryTime}
+                  Commercial EPCs in {location.name} are generally lodged on the government register and emailed to you within 48 hours of the visit.
                 </p>
               </div>
             </div>
@@ -644,12 +419,9 @@ const LocationPage = () => {
         </div>
       </section>
 
-      {/* Areas we cover - Card Grid */}
       <section className="section-padding bg-muted">
         <div className="container-section">
-          <h2 className="text-2xl sm:text-3xl font-heading font-bold text-accent mb-6">
-            Areas we cover in {location.name}
-          </h2>
+          <h2 className={`${h2} mb-6`}>Areas we cover in {location.name}</h2>
           <div className="flex flex-wrap gap-3">
             {location.areasCovered.map((area) => (
               <span
@@ -663,15 +435,39 @@ const LocationPage = () => {
         </div>
       </section>
 
-      {/* CTA + Booking Form */}
+      {slug === "lymington" && (
+        <section className="section-padding bg-card">
+          <div className="container-section">
+            <div className="max-w-3xl bg-mint rounded-xl p-6 md:p-8">
+              <h2 className={h2}>Residential EPCs in Lymington</h2>
+              <p className="text-foreground mb-4">
+                Selling or letting a home in Lymington? We do residential EPCs here, from £85.
+              </p>
+              <Link to="/residential-epc-lymington" className="text-primary font-bold underline underline-offset-4">
+                See residential EPCs in Lymington
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="section-padding bg-muted">
+        <div className="container-section">
+          <div className="max-w-3xl mx-auto">
+            <h2 className={`${h2} mb-8 text-center`}>Commercial EPC questions in {location.name}</h2>
+            <FaqAccordion items={faqs} />
+          </div>
+        </div>
+      </section>
+
       <section id="book" className="section-padding bg-primary">
         <div className="container-section">
           <div className="max-w-2xl mx-auto">
             <h2 className="text-2xl sm:text-3xl font-heading font-bold text-primary-foreground mb-4 text-center">
-              {location.ctaTitle}
+              Get a commercial EPC quote in {location.name}
             </h2>
             <p className="text-primary-foreground/80 text-center mb-8">
-              Fill in the form below and we'll get back to you to confirm your appointment.
+              Tell us about the building and what you need. We'll come back with a fixed quote, usually the same working day.
             </p>
             <div className="bg-muted rounded-xl shadow-card overflow-hidden">
               <iframe
@@ -696,17 +492,14 @@ const LocationPage = () => {
         </div>
       </section>
 
-      {/* Other Areas */}
       <section className="section-padding bg-card">
         <div className="container-section text-center">
-          <h2 className="text-xl font-heading font-bold text-accent mb-4">
-            Other Areas we cover
-          </h2>
+          <h2 className="text-xl font-heading font-bold text-accent mb-4">Other areas we cover</h2>
           <p className="text-muted-foreground mb-6">
-            We also provide EPC assessments in Lymington, New Milton, Christchurch, Bournemouth, and more.
+            See our commercial EPC coverage across the New Forest and nearby towns in Hampshire and Dorset.
           </p>
           <Button asChild variant="outline">
-            <Link to="/areas">View All Areas</Link>
+            <Link to="/areas">View all areas</Link>
           </Button>
         </div>
       </section>
