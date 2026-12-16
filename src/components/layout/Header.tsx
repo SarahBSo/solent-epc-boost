@@ -32,7 +32,7 @@ export function Header() {
               <Link
                 key={link.href}
                 to={link.href}
-                className="px-3 py-2 text-sm text-primary-foreground hover:text-primary-foreground/75 transition-colors whitespace-nowrap"
+                className="px-2 2xl:px-3 py-2 text-sm text-primary-foreground hover:text-primary-foreground/75 transition-colors whitespace-nowrap"
               >
                 {link.label}
               </Link>
@@ -48,7 +48,7 @@ export function Header() {
               <Phone className="w-4 h-4" />
               <span>{contact.phoneDisplay}</span>
             </a>
-            <Button asChild size="lg" className="bg-card text-primary font-bold hover:bg-card/90 shadow-none">
+            <Button asChild className="h-11 px-5 bg-card text-primary font-bold hover:bg-card/90 shadow-none">
               <Link to="/contact">Get a quote</Link>
             </Button>
           </div>
