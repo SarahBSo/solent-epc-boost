@@ -7,7 +7,7 @@ const Contact = () => {
     <Layout>
       <Helmet>
         <title>Get a commercial EPC quote | Solent EPC</title>
-        <meta name="description" content="Tell us about the building and we'll come back with a fixed quote, usually the same working day. Commercial EPCs and fire risk assessments." />
+        <meta name="description" content="Call, WhatsApp or email us about the building and we'll come back with a fixed quote, usually the same working day. Commercial EPCs and fire risk assessments." />
         <link rel="canonical" href="https://solentepc.co.uk/contact" />
       </Helmet>
 

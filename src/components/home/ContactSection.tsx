@@ -1,49 +1,42 @@
 import { Phone, Mail, Clock, MapPin, MessageCircle } from "lucide-react";
-import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
 import { contact } from "@/lib/contact";
 
 export function ContactSection() {
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://www.propsys.uk/js/form_embed.js";
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, []);
-
   return (
     <section id="book" className="section-padding bg-muted">
       <div className="container-section">
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Form */}
+          {/* Ways to get a quote */}
           <div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-accent mb-4">
               Get a quote
             </h2>
-            <p className="text-muted-foreground mb-8">
-              Tell us about the building and what you need. We'll come back with a fixed quote, usually the same working day.
+            <p className="text-muted-foreground mb-4">
+              Call, WhatsApp or email us with the building's address, what it's used for and its rough size. We'll come back with a fixed quote, usually the same working day.
             </p>
-            <div className="bg-card rounded-xl shadow-card overflow-hidden">
-              <iframe
-                src="https://www.propsys.uk/widget/form/c2pJWs3JiNu2v1o1S7b6"
-                style={{ width: "100%", height: "930px", border: "none", borderRadius: "3px" }}
-                id="inline-c2pJWs3JiNu2v1o1S7b6"
-                data-layout='{"id":"INLINE"}'
-                data-trigger-type="alwaysShow"
-                data-trigger-value=""
-                data-activation-type="alwaysActivated"
-                data-activation-value=""
-                data-deactivation-type="neverDeactivate"
-                data-deactivation-value=""
-                data-form-name="SCEPC 01 Website Contact Us"
-                data-height="930"
-                data-layout-iframe-id="inline-c2pJWs3JiNu2v1o1S7b6"
-                data-form-id="c2pJWs3JiNu2v1o1S7b6"
-                title="SCEPC 01 Website Contact Us"
-              />
+            <p className="text-muted-foreground mb-8">
+              Floor plans or photos help if you have them.
+            </p>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+              <Button asChild size="lg">
+                <a href={contact.phoneHref}>
+                  <Phone className="w-4 h-4" />
+                  Call {contact.phoneDisplay}
+                </a>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp us
+                </a>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <a href={contact.emailHref}>
+                  <Mail className="w-4 h-4" />
+                  Email us
+                </a>
+              </Button>
             </div>
           </div>
 
