@@ -5,7 +5,7 @@ import { contact } from "@/lib/contact";
 
 const services = [
   { label: "Commercial EPCs", href: "/commercial-epc" },
-  { label: "Conversions & refurbs", href: "/conversions-and-refurbs" },
+  { label: "Building projects", href: "/conversions-and-refurbs" },
   { label: "Residential EPCs (Lymington)", href: "/residential-epc-lymington" },
   { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
