@@ -9,27 +9,27 @@ import { PricingSection } from "@/components/home/PricingSection";
 import { FAQSection } from "@/components/home/FAQSection";
 import { AboutSection } from "@/components/home/AboutSection";
 import { ContactSection } from "@/components/home/ContactSection";
-import { FireSafetyBlock } from "@/components/FireSafetyBlock";
+import { BuildingProjectsSection } from "@/components/home/BuildingProjectsSection";
 import { Helmet } from "react-helmet-async";
 
 const Index = () => {
   return (
     <Layout>
       <Helmet>
-        <title>Solent EPC | Commercial EPCs across the New Forest</title>
-        <meta name="description" content="Commercial EPCs across the New Forest and nearby towns, from the fire safety team at Solent Check in Lymington." />
+        <title>Commercial EPC New Forest | Conversions and new builds | Solent EPC</title>
+        <meta name="description" content="Commercial EPCs for shops, offices, conversions and new builds across the New Forest. From £235 plus VAT, with fire risk assessments for building projects." />
         <link rel="canonical" href="https://solentepc.co.uk/" />
       </Helmet>
       <HeroSection />
       <WhoWeHelpSection />
       <WhatIsEPCSection />
-      <WhyChooseUsSection />
-      <AreasSection />
+      <BuildingProjectsSection />
       <HowItWorksSection />
       <PricingSection />
-      <FAQSection />
+      <WhyChooseUsSection />
       <AboutSection />
-      <FireSafetyBlock />
+      <AreasSection />
+      <FAQSection />
       <ContactSection />
     </Layout>
   );

@@ -12,7 +12,7 @@ export function AboutSection() {
             <div className="rounded-xl overflow-hidden shadow-card-hover aspect-[3/4] max-w-md mx-auto lg:mx-0">
               <img
                 src={assessorImage}
-                alt="Rick from Solent EPC arriving on site to carry out an energy assessment"
+                alt="Rick from Solent EPC arriving on site for a commercial assessment"
                 className="w-full h-full object-cover"
                 loading="lazy"
                 decoding="async"
@@ -28,16 +28,13 @@ export function AboutSection() {
               About Solent EPC
             </h2>
             <p className="text-lg text-foreground mb-4">
-              I'm Rick — a local, accredited energy assessor based near Lymington in the New Forest.
+              Solent EPC is part of Solent Check, a fire safety company in Lymington run by Rick and Sarah Blaney.
             </p>
-            <p className="text-foreground mb-6">
-              I provide fast, professional Energy Performance Certificates for home sellers, landlords and property agents across Hampshire and Dorset. I take pride in a personal, no-nonsense service — turning up on time, explaining everything clearly, and delivering your certificate the same day.
-            </p>
-            <p className="text-muted-foreground mb-8">
-              Whether you're selling your home, letting a property or managing a portfolio, I'm here to make the EPC process as simple and stress-free as possible.
+            <p className="text-foreground mb-8">
+              We've owned and managed our own commercial and residential property since 2015, so we read a building the way an owner does. We know what it's like when the EPC, the fire risk assessment and building control all land in the same month.
             </p>
             <Button asChild variant="hero" size="lg">
-              <Link to="/about">Learn more about us</Link>
+              <Link to="/about">About us</Link>
             </Button>
           </div>
         </div>

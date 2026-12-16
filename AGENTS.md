@@ -5,3 +5,5 @@
 - Fonts load from `index.html` in weights 400 and 700 only. Why: the brand uses bold titles and regular text, so other weights fall back to these two.
 - Orange (`fire` colour, `fire` button variant, `FireSafetyBlock`) is only for fire risk assessment and Solent Check content. Why: it marks the cross-sell as its own thing.
 - The Elmhurst badge is rendered only by `src/pages/ResidentialEPCLymington.tsx`; shared sections must not include it.
+- Structured data lives only in `index.html`; pages never add JSON-LD through Helmet. Why: the owner wants one block for Google to read.
+- Shared commercial FAQ items are exported as `faqs` from `src/components/home/FAQSection.tsx`, and the fire accreditation labels as `accreditations` from `src/components/FireSafetyBlock.tsx`. Why: other pages reuse the same wording.

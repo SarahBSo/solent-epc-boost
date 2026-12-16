@@ -1,23 +1,29 @@
-import { Calendar, Home, FileCheck } from "lucide-react";
+import { Building2, PoundSterling, CalendarCheck, FileCheck } from "lucide-react";
 
 const steps = [
   {
-    icon: Calendar,
+    icon: Building2,
     step: "1",
-    title: "Book your EPC",
-    description: "Choose a time that suits you – often same-day or next-day availability.",
+    title: "Tell us about the building",
+    description: "The address, how it's used, the rough floor area and why you need the EPC.",
   },
   {
-    icon: Home,
+    icon: PoundSterling,
     step: "2",
-    title: "We visit the property",
-    description: "Our assessor visits for 20-40 minutes to measure and inspect key features.",
+    title: "We quote",
+    description: "A fixed price based on size and use.",
+  },
+  {
+    icon: CalendarCheck,
+    step: "3",
+    title: "The visit",
+    description: "At a time that suits you and your tenants.",
   },
   {
     icon: FileCheck,
-    step: "3",
-    title: "Receive your certificate",
-    description: "Your EPC is lodged on the official register and emailed to you the same day.",
+    step: "4",
+    title: "Your certificate",
+    description: "Lodged on the government register and emailed to you, generally within 48 hours of the visit.",
   },
 ];
 
@@ -30,11 +36,11 @@ export function HowItWorksSection() {
             How it works
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Getting your EPC is simple. Here's what to expect.
+            A fixed quote first, then one visit.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {steps.map((item, index) => (
             <div
               key={item.title}
@@ -43,7 +49,7 @@ export function HowItWorksSection() {
             >
               {/* Connector line */}
               {index < steps.length - 1 && (
-                <div className="hidden md:block absolute top-12 left-1/2 w-full h-0.5 bg-border" />
+                <div className="hidden lg:block absolute top-12 left-1/2 w-full h-0.5 bg-border" />
               )}
 
               <div className="relative">

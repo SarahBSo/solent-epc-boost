@@ -28,7 +28,7 @@ export function AreasSection() {
             Areas we cover
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Based in the New Forest, we provide EPC assessments within 25 miles of Lymington, covering Hampshire and Dorset.
+            Based in Lymington, we do commercial EPCs across the New Forest and the nearby towns in Hampshire and Dorset.
           </p>
         </div>
 

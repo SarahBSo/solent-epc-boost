@@ -1,16 +1,14 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Clock, Shield, Award, Users, Home, Building2 } from "lucide-react";
+import { Clock, FileCheck, PoundSterling, ShieldCheck } from "lucide-react";
 import heroImage from "@/assets/hero-epc-assessor.webp";
 import { contact } from "@/lib/contact";
 
 const usps = [
-  { icon: Clock, text: "Same-Day Appointments" },
-  { icon: Shield, text: "Fully Insured & Accredited" },
-  { icon: Award, text: "Same Day Certificates Available" },
-  { icon: Users, text: "Trusted by Agents & Landlords" },
-  { icon: Home, text: "Residential EPC" },
-  { icon: Building2, text: "Commercial EPC" },
+  { icon: Clock, text: "Certificates generally within 48 hours" },
+  { icon: FileCheck, text: "Lodged on the government register" },
+  { icon: PoundSterling, text: "From £235 plus VAT" },
+  { icon: ShieldCheck, text: "Registered fire risk assessors" },
 ];
 
 export function HeroSection() {
@@ -20,15 +18,15 @@ export function HeroSection() {
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Content */}
           <div className="order-2 lg:order-1">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-heading font-bold text-accent leading-tight mb-4 animate-fade-in">
-              Your local EPC assessor, <span className="text-primary">Solent EPC</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-accent leading-tight mb-4 animate-fade-in">
+              Commercial EPCs and building projects across the New Forest
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
-              Fast, friendly and accredited EPCs across the New Forest, Hampshire & Dorset.
+              For shops, offices, industrial units, mixed-use buildings, conversions and new builds. We do the commercial EPC, and as fire risk assessors we can look after fire safety on the same job.
             </p>
 
             {/* USPs */}
-            <div className="grid grid-cols-2 gap-3 mb-8">
+            <div className="grid sm:grid-cols-2 gap-3 mb-8">
               {usps.map((usp, index) => (
                 <div
                   key={usp.text}
@@ -53,18 +51,12 @@ export function HeroSection() {
               </Button>
             </div>
 
-
             <div className="mt-4 animate-fade-in" style={{ animationDelay: "0.65s" }}>
               <p className="text-sm text-muted-foreground">
-                Need a fire risk assessment?{" "}
-                <a
-                  href="https://www.solentcheck.co.uk"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline font-medium"
-                >
-                  Visit Solent Check →
-                </a>
+                Selling or letting a home in Lymington?{" "}
+                <Link to="/residential-epc-lymington" className="text-primary hover:underline font-medium">
+                  See residential EPCs.
+                </Link>
               </p>
             </div>
           </div>
@@ -74,7 +66,7 @@ export function HeroSection() {
             <div className="relative rounded-xl overflow-hidden shadow-card-hover">
               <img
                 src={heroImage}
-                alt="Solent Check assessor measuring windows during a UK property inspection"
+                alt="Solent EPC assessor on site for a commercial EPC in the New Forest"
                 className="w-full h-auto object-cover aspect-[4/3]"
                 fetchPriority="high"
                 decoding="async"

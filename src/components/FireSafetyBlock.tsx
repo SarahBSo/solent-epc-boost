@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { contact } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
-const accreditations = [
+export const accreditations = [
   "NFRAR registered fire risk assessor",
   "IFSM Associate",
   "FireQual fire door inspector",

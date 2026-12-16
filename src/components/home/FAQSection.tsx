@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import {
   Accordion,
   AccordionContent,
@@ -5,38 +7,46 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const faqs = [
+// Shared commercial EPC questions, reused on other pages.
+export const faqs: { question: string; answer: ReactNode }[] = [
   {
-    question: "How long does an EPC assessment take?",
-    answer: "A typical domestic EPC assessment takes between 20 and 40 minutes, depending on the size and complexity of the property. We'll arrange a convenient time and be in and out as quickly as possible.",
+    question: "How much does a commercial EPC cost?",
+    answer: "From £235 plus VAT. The price depends on floor area and how the building is used, so we give you a fixed quote before we book.",
   },
   {
-    question: "How long does an EPC last?",
-    answer: "An EPC is valid for 10 years from the date it's lodged on the official register. You only need a new one if yours has expired or if you've made significant improvements to the property.",
+    question: "How long does a commercial EPC take?",
+    answer: "The visit depends on the size of the building. Most small units take under 2 hours. Certificates are generally issued within 48 hours of the visit.",
   },
   {
-    question: "Do I need an EPC to sell my home?",
-    answer: "Yes. By law, you must have a valid EPC before marketing your property for sale. Estate agents require it before they can list your home, and you must provide a copy to potential buyers.",
+    question: "Do I need a new EPC after a change of use or conversion?",
+    answer: "If the work changes how the building is used or creates new units, yes. If not, a valid EPC can still be used. Some owners get a new one anyway, because a better rating helps when letting.",
   },
   {
-    question: "What does the assessor check during the visit?",
-    answer: "We assess the property's construction type, insulation levels, heating systems, hot water, lighting, and windows. We take measurements and note any energy-saving features. The process is non-invasive – we won't need to move furniture or access difficult areas.",
+    question: "Do new builds need a commercial EPC?",
+    answer: "Yes. A new non-domestic building needs an EPC when it's finished.",
   },
   {
-    question: "When will I receive my EPC certificate?",
-    answer: "In most cases, you'll receive your EPC certificate by email on the same day as the assessment. It's also lodged on the official EPC register, where anyone can access it using your postcode.",
+    question: "What's the minimum EPC rating to let a commercial property?",
+    answer: "E, for now. The Government plans to raise this to B from 2031 for rented buildings over 1,000 square metres.",
   },
   {
-    question: "What areas do you cover?",
-    answer: "We cover a 25-mile radius from Lymington in the New Forest, including towns across Hampshire and Dorset such as New Milton, Christchurch, Bournemouth, Brockenhurst, Ringwood, Totton, and Southampton.",
+    question: "Do I need a fire risk assessment as well?",
+    answer: "If the premises are used for work, open to the public or have shared areas, yes. It's a legal duty for whoever is responsible for the building. We can quote for both together.",
   },
   {
-    question: "Do you do commercial EPCs?",
-    answer: "Yes. We assess shops, offices, industrial units and other non-domestic properties. A commercial EPC is required when selling, letting or making major changes to a building. Pricing starts from £235 plus VAT. Contact us for a quote.",
+    question: "Which areas do you cover?",
+    answer: "The New Forest and the nearby towns in Hampshire and Dorset, from our base in Lymington.",
   },
   {
-    question: "What's the minimum EPC rating for rental properties?",
-    answer: "Since April 2020, rental properties in England and Wales must have a minimum EPC rating of E before a new tenancy can begin. There are some exemptions, but landlords generally need to ensure their properties meet this standard.",
+    question: "Do you do residential EPCs?",
+    answer: (
+      <>
+        In Lymington only.{" "}
+        <Link to="/residential-epc-lymington" className="text-primary font-bold hover:underline">
+          See residential EPCs.
+        </Link>
+      </>
+    ),
   },
 ];
 
@@ -47,10 +57,10 @@ export function FAQSection() {
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-accent mb-4">
-              Frequently asked questions
+              Commercial EPC questions
             </h2>
             <p className="text-muted-foreground text-lg">
-              Everything you need to know about getting an EPC.
+              The questions we're asked most.
             </p>
           </div>
 

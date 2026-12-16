@@ -21,10 +21,10 @@ export function ContactSection() {
           {/* Form */}
           <div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-accent mb-4">
-              Book your EPC
+              Get a quote
             </h2>
             <p className="text-muted-foreground mb-8">
-              Fill in the form below and we'll get back to you to confirm your appointment.
+              Tell us about the building and what you need. We'll come back with a fixed quote, usually the same working day.
             </p>
             <div className="bg-card rounded-xl shadow-card overflow-hidden">
               <iframe
@@ -59,7 +59,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <p className="font-medium text-accent">Call us</p>
-                  <p className="text-muted-foreground">For same-day availability</p>
+                  <p className="text-muted-foreground">Call or WhatsApp</p>
                   <a href={contact.phoneHref} className="text-primary font-bold hover:underline">
                     {contact.phoneDisplay}
                   </a>
@@ -81,7 +81,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <p className="font-medium text-accent">Email us</p>
-                  <p className="text-muted-foreground">We aim to respond the same day</p>
+                  <p className="text-muted-foreground">We usually reply the same working day</p>
                   <a href={contact.emailHref} className="text-primary font-bold hover:underline">
                     {contact.email}
                   </a>

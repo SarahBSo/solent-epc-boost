@@ -1,4 +1,4 @@
-import { Building2, Home, KeyRound, TrendingUp, Briefcase } from "lucide-react";
+import { Building2, HardHat, Store, Briefcase, DraftingCompass } from "lucide-react";
 import commercialImage from "@/assets/assessor-commercial-inspection.webp";
 import cylinderImage from "@/assets/assessor-cylinder-inspection.webp";
 import timberCladImage from "@/assets/assessor-timber-clad-property.webp";
@@ -21,28 +21,28 @@ const featureImages = [
 const audiences = [
   {
     icon: Building2,
-    title: "Estate agents",
-    description: "Fast EPCs for new listings. We understand your timelines and deliver quickly so you can get properties on the market.",
+    title: "Commercial landlords",
+    description: "EPCs for new lettings and lease renewals, and a clear answer on where your rating sits against the letting rules.",
   },
   {
-    icon: KeyRound,
-    title: "Letting agents",
-    description: "Bulk bookings with reliable availability. Partner with us for consistent, quality assessments across your portfolio.",
+    icon: HardHat,
+    title: "Developers and builders",
+    description: "EPCs on completion for new builds, conversions and changes of use, with fire safety advice from the drawing stage.",
   },
   {
-    icon: Home,
-    title: "Landlords",
-    description: "Stay compliant with fixed-pricing EPCs. No hidden fees, no surprises – just straightforward service.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Home movers",
-    description: "Quick certificates so your listing can go live. We work around your schedule to make selling stress-free.",
+    icon: Store,
+    title: "Business owners",
+    description: "Taking on a unit or refitting one? We do the EPC and look at fire safety for how you plan to use it.",
   },
   {
     icon: Briefcase,
-    title: "Commercial properties",
-    description: "Commercial EPCs for shops, offices, industrial units and mixed-use premises. Required for sale, new tenancy or major refurbishment.",
+    title: "Commercial agents",
+    description: "Quick quotes and clear updates, so a listing isn't held up waiting for the EPC.",
+  },
+  {
+    icon: DraftingCompass,
+    title: "Architects and project managers",
+    description: "A commercial EPC at completion, and a fire risk assessor you can bring in while the plans can still change.",
   },
 ];
 
@@ -52,10 +52,10 @@ export function WhoWeHelpSection() {
       <div className="container-section">
         <div className="text-center mb-12">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-accent mb-4">
-            Who we help
+            Who we work with
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Whether you're selling, renting or managing properties, we make getting an EPC simple.
+            Commercial owners, developers and the people who advise them.
           </p>
         </div>
 

@@ -1,3 +1,6 @@
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+
 export function WhatIsEPCSection() {
   const ratings = [
     { grade: "A", color: "#00AD8E", label: "92+" },
@@ -16,22 +19,30 @@ export function WhatIsEPCSection() {
           {/* Content */}
           <div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-accent mb-6">
-              What is an EPC?
+              When you need a commercial EPC
             </h2>
             <div className="space-y-4 text-foreground">
               <p>
-                An <strong>Energy Performance Certificate (EPC)</strong> rates the energy efficiency of a property on a scale from A (most efficient) to G (least efficient).
+                A commercial EPC rates how energy efficient a non-domestic building is, from A to G. You need a valid one when:
+              </p>
+              <ul className="list-disc pl-5 space-y-2">
+                <li>you sell the building or a unit in it</li>
+                <li>you let it, including a new tenant on an existing unit</li>
+                <li>a new building is finished</li>
+                <li>
+                  building work changes how the building is used or how it's split into units, such as offices becoming flats above a shop
+                </li>
+              </ul>
+              <p>
+                An EPC lasts 10 years. If yours is still valid and nothing has changed, you can use it again.
               </p>
               <p>
-                Every property in England and Wales needs a valid EPC before it can be sold or rented. Landlords must also ensure their rental properties meet a minimum E rating.
-              </p>
-              <p>
-                EPCs are valid for <strong>10 years</strong> and provide potential buyers or tenants with valuable information about a property's energy costs and carbon emissions.
-              </p>
-              <p>
-                Our accredited Domestic Energy Assessor will visit your property, take measurements and assess key features to produce your certificate – typically delivered the same day.
+                Letting? Commercial lets currently need a rating of E or better, and that applies to existing leases too. The Government plans to raise this to B from 2031 for rented buildings over 1,000 square metres. Smaller buildings stay at E for now.
               </p>
             </div>
+            <Button asChild variant="outline" size="sm" className="mt-6">
+              <Link to="/commercial-epc">More about commercial EPCs</Link>
+            </Button>
           </div>
 
           {/* EPC Rating Graphic */}

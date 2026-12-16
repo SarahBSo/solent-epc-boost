@@ -1,35 +1,35 @@
-import { MapPin, Shield, Award, Clock, PoundSterling, Heart } from "lucide-react";
+import { MapPin, PoundSterling, Clock, ShieldCheck, Building2, Shield } from "lucide-react";
 
 const benefits = [
   {
     icon: MapPin,
-    title: "Local New Forest assessor",
-    description: "Based near Lymington, we know the area and can get to you quickly.",
+    title: "Based in Lymington",
+    description: "We cover the New Forest and the towns around it.",
+  },
+  {
+    icon: PoundSterling,
+    title: "Fixed quote first",
+    description: "You know the price before we book.",
+  },
+  {
+    icon: Clock,
+    title: "Certificates generally within 48 hours",
+    description: "Lodged on the register and emailed to you.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Fire risk assessors as well",
+    description: "One firm for the EPC and the fire risk assessment.",
+  },
+  {
+    icon: Building2,
+    title: "Property owners ourselves",
+    description: "We've owned and managed commercial and residential property since 2015.",
   },
   {
     icon: Shield,
     title: "Fully insured",
-    description: "Complete peace of mind with comprehensive professional indemnity cover.",
-  },
-  {
-    icon: Award,
-    title: "Accredited DEA",
-    description: "Qualified and registered Domestic Energy Assessor on the official register.",
-  },
-  {
-    icon: Clock,
-    title: "Same-day certificates",
-    description: "Most EPCs delivered within hours of the assessment being completed.",
-  },
-  {
-    icon: PoundSterling,
-    title: "Clear, fixed pricing",
-    description: "No hidden fees or surprises. The price we quote is the price you pay.",
-  },
-  {
-    icon: Heart,
-    title: "Friendly, no-nonsense service",
-    description: "Professional but personable. We explain everything clearly.",
+    description: "Professional indemnity and public liability cover.",
   },
 ];
 
@@ -39,10 +39,10 @@ export function WhyChooseUsSection() {
       <div className="container-section">
         <div className="text-center mb-12">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-accent mb-4">
-            Why choose Solent EPC?
+            Why use Solent EPC
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Trusted by estate agents, letting agents and landlords across Hampshire and Dorset.
+            A local team in Lymington that looks after the EPC and the fire safety.
           </p>
         </div>
 

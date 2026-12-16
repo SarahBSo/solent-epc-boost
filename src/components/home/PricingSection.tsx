@@ -4,49 +4,27 @@ import { Check } from "lucide-react";
 
 const pricingOptions = [
   {
-    title: "Standard EPC",
-    price: "From £85",
-    description: "For home sellers and buyers",
+    title: "Commercial EPC",
+    price: "From £235 plus VAT",
     features: [
-      "Full property assessment",
-      "Same-day certificate delivery available",
-      "Lodged on official register",
-      "10-year validity",
-    ],
-  },
-  {
-    title: "Rental EPC",
-    price: "From £85",
-    description: "For landlords and letting agents",
-    features: [
-      "Compliance-focused assessment",
-      "Same-day certificate delivery available",
-      "Lodged on official register",
-      "Advice on improving rating",
+      "Priced on floor area and use",
+      "Lodged on the government register",
+      "Valid for 10 years",
     ],
     highlighted: true,
   },
   {
-    title: "Agent packages",
-    price: "Discounted",
-    description: "For estate and letting agents",
+    title: "EPC and fire risk assessment",
+    price: "Quote on request",
     features: [
-      "Bulk booking discounts",
-      "Priority scheduling",
-      "Dedicated account support",
-      "Flexible invoicing",
+      "For conversions, refurbs, fit-outs and new lettings",
+      "One contact for both",
     ],
   },
   {
-    title: "Commercial EPC",
-    price: "From £235 plus VAT",
-    description: "For commercial property owners — sale, new tenancy or refurbishment",
-    features: [
-      "Full non-domestic assessment",
-      "Same-day certificate delivery available",
-      "Lodged on official register",
-      "10-year certificate validity",
-    ],
+    title: "Residential EPC, Lymington only",
+    price: "From £85 including VAT",
+    features: [],
   },
 ];
 
@@ -56,42 +34,34 @@ export function PricingSection() {
       <div className="container-section">
         <div className="text-center mb-12">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-accent-foreground mb-4">
-            Simple, clear pricing
+            Pricing
           </h2>
           <p className="text-accent-foreground/80 text-lg max-w-2xl mx-auto">
-            No hidden fees. The price we quote is the price you pay.
+            Every commercial job gets a fixed quote before we book.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto items-stretch">
           {pricingOptions.map((option, index) => (
             <div
               key={option.title}
-              className={`rounded-xl p-6 animate-fade-in-up ${
+              className={`rounded-xl p-6 flex flex-col animate-fade-in-up ${
                 option.highlighted
-                  ? "bg-primary text-primary-foreground ring-4 ring-secondary/50"
+                  ? "bg-card text-card-foreground ring-4 ring-secondary"
                   : "bg-card text-card-foreground"
               }`}
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              {option.highlighted && (
-                <span className="inline-block bg-secondary text-secondary-foreground text-xs font-bold px-3 py-1 rounded-full mb-4">
-                  Most Popular
-                </span>
-              )}
               <h3 className="font-heading font-semibold text-xl mb-2">
                 {option.title}
               </h3>
-              <p className="text-3xl font-heading font-bold mb-2">
+              <p className="text-2xl font-heading font-bold mb-6">
                 {option.price}
               </p>
-              <p className={`text-sm mb-6 ${option.highlighted ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
-                {option.description}
-              </p>
-              <ul className="space-y-3 mb-6">
+              <ul className="space-y-3 mb-6 flex-grow">
                 {option.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2 text-sm">
-                    <Check className={`w-5 h-5 flex-shrink-0 ${option.highlighted ? "text-secondary" : "text-secondary"}`} />
+                    <Check className="w-5 h-5 flex-shrink-0 text-secondary" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -99,13 +69,22 @@ export function PricingSection() {
               <Button
                 asChild
                 variant={option.highlighted ? "secondary" : "outline"}
-                className="w-full"
+                className="w-full mt-auto"
                 size="lg"
               >
-                <Link to="/contact">Get My EPC</Link>
+                <Link to="/contact">Get a quote</Link>
               </Button>
             </div>
           ))}
+        </div>
+
+        <div className="mt-8 text-center">
+          <Link
+            to="/pricing"
+            className="text-accent-foreground font-bold underline underline-offset-4 hover:no-underline"
+          >
+            See full pricing
+          </Link>
         </div>
       </div>
     </section>
