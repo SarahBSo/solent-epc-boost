@@ -1,0 +1,7 @@
+# Project rules
+
+- Contact details (phone, WhatsApp, email, hours, location) come from `src/lib/contact.ts`; never hard-code them in a page. Why: one edit changes the whole site.
+- Old addresses redirect through the `redirects` map in `src/App.tsx` (client-side `<Navigate replace>`). Why: the hosting has no server-side 301s. Each destination page sets its own canonical with Helmet; `index.html` carries no canonical.
+- Fonts load from `index.html` in weights 400 and 700 only. Why: the brand uses bold titles and regular text, so other weights fall back to these two.
+- Orange (`fire` colour, `fire` button variant, `FireSafetyBlock`) is only for fire risk assessment and Solent Check content. Why: it marks the cross-sell as its own thing.
+- The Elmhurst badge is rendered only by `src/pages/ResidentialEPCLymington.tsx`; shared sections must not include it.

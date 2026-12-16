@@ -9,14 +9,15 @@ import { PricingSection } from "@/components/home/PricingSection";
 import { FAQSection } from "@/components/home/FAQSection";
 import { AboutSection } from "@/components/home/AboutSection";
 import { ContactSection } from "@/components/home/ContactSection";
+import { FireSafetyBlock } from "@/components/FireSafetyBlock";
 import { Helmet } from "react-helmet-async";
 
 const Index = () => {
   return (
     <Layout>
       <Helmet>
-        <title>EPC Assessor Lymington | Solent EPC | Hampshire & Dorset</title>
-        <meta name="description" content="Fast, friendly EPC assessments in Lymington, New Forest, Hampshire & Dorset. Accredited Domestic Energy Assessor. Same-day certificates. Book your EPC today." />
+        <title>Solent EPC | Commercial EPCs across the New Forest</title>
+        <meta name="description" content="Commercial EPCs across the New Forest and nearby towns, from the fire safety team at Solent Check in Lymington." />
         <link rel="canonical" href="https://solentepc.co.uk/" />
       </Helmet>
       <HeroSection />
@@ -28,6 +29,7 @@ const Index = () => {
       <PricingSection />
       <FAQSection />
       <AboutSection />
+      <FireSafetyBlock />
       <ContactSection />
     </Layout>
   );

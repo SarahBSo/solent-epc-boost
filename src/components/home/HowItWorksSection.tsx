@@ -4,30 +4,30 @@ const steps = [
   {
     icon: Calendar,
     step: "1",
-    title: "Book Your EPC",
+    title: "Book your EPC",
     description: "Choose a time that suits you – often same-day or next-day availability.",
   },
   {
     icon: Home,
     step: "2",
-    title: "We Visit the Property",
+    title: "We visit the property",
     description: "Our assessor visits for 20-40 minutes to measure and inspect key features.",
   },
   {
     icon: FileCheck,
     step: "3",
-    title: "Receive Your Certificate",
+    title: "Receive your certificate",
     description: "Your EPC is lodged on the official register and emailed to you the same day.",
   },
 ];
 
 export function HowItWorksSection() {
   return (
-    <section className="section-padding bg-background">
+    <section className="section-padding bg-muted">
       <div className="container-section">
         <div className="text-center mb-12">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-accent mb-4">
-            How It Works
+            How it works
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Getting your EPC is simple. Here's what to expect.

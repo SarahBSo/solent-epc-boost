@@ -34,7 +34,7 @@ const Areas = () => {
   return (
     <Layout>
       <Helmet>
-        <title>Areas We Cover | EPC Assessments Hampshire & Dorset | Solent EPC</title>
+        <title>Areas we cover | EPC Assessments Hampshire & Dorset | Solent EPC</title>
         <meta name="description" content="EPC assessments covering the New Forest, Hampshire and Dorset. 25-mile radius from Lymington including Bournemouth, Christchurch, Southampton and more." />
         <link rel="canonical" href="https://solentepc.co.uk/areas" />
       </Helmet>
@@ -43,7 +43,7 @@ const Areas = () => {
       <section className="section-padding bg-card">
         <div className="container-section text-center">
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-accent mb-6">
-            Areas We Cover
+            Areas we cover
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
             Based in the New Forest, we provide EPC assessments within a 25-mile radius of Lymington, covering Hampshire and Dorset.
@@ -66,7 +66,7 @@ const Areas = () => {
       </section>
 
       {/* Towns by Region */}
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-muted">
         <div className="container-section">
           {/* New Forest */}
           <div className="mb-12">
@@ -131,7 +131,7 @@ const Areas = () => {
               Don't see your area? We may still be able to help.
             </p>
             <Button asChild variant="hero" size="lg">
-              <Link to="/contact">Get in Touch</Link>
+              <Link to="/contact">Get in touch</Link>
             </Button>
           </div>
         </div>

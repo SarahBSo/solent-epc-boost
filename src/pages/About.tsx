@@ -30,7 +30,7 @@ const About = () => {
       </section>
 
       {/* Story */}
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-muted">
         <div className="container-section">
           <div className="max-w-5xl mx-auto grid lg:grid-cols-5 gap-10 items-start">
             <div className="lg:col-span-2">
@@ -48,7 +48,7 @@ const About = () => {
             </div>
             <div className="lg:col-span-3">
               <h2 className="text-2xl sm:text-3xl font-heading font-bold text-accent mb-6">
-                Our Story
+                Our story
               </h2>
               <div className="space-y-4 text-foreground">
                 <p>
@@ -70,14 +70,14 @@ const About = () => {
       <section className="section-padding bg-card">
         <div className="container-section">
           <h2 className="text-2xl sm:text-3xl font-heading font-bold text-accent mb-8 text-center">
-            Accreditation & Insurance
+            Accreditation & insurance
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
             {[
               { icon: Award, title: "Accredited DEA", desc: "Registered Domestic Energy Assessor on the official government register" },
-              { icon: Shield, title: "Fully Insured", desc: "Comprehensive professional indemnity and public liability insurance" },
-              { icon: MapPin, title: "Local Assessor", desc: "Based in the New Forest, covering a 25-mile radius" },
-              { icon: Heart, title: "Friendly Service", desc: "Professional but personable – we explain everything clearly" },
+              { icon: Shield, title: "Fully insured", desc: "Comprehensive professional indemnity and public liability insurance" },
+              { icon: MapPin, title: "Local assessor", desc: "Based in the New Forest, covering a 25-mile radius" },
+              { icon: Heart, title: "Friendly service", desc: "Professional but personable – we explain everything clearly" },
             ].map((item) => (
               <div key={item.title} className="text-center">
                 <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-4">
@@ -91,7 +91,7 @@ const About = () => {
           
           {/* Accreditation Details */}
           <div className="mt-8 text-center">
-            <div className="inline-block bg-background rounded-lg px-6 py-4 shadow-sm">
+            <div className="inline-block bg-muted rounded-lg px-6 py-4 shadow-sm">
               <p className="text-sm text-muted-foreground mb-1">Accreditation Scheme: <span className="font-medium text-accent">Elmhurst Energy Systems Ltd</span></p>
               <p className="text-sm text-muted-foreground">Assessor's ID: <span className="font-medium text-accent">EES/035599</span></p>
             </div>
@@ -100,20 +100,20 @@ const About = () => {
       </section>
 
       {/* CTA */}
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-muted">
         <div className="container-section text-center">
           <h2 className="text-2xl sm:text-3xl font-heading font-bold text-accent mb-4">
-            Ready to Book Your EPC?
+            Ready to Book your EPC?
           </h2>
           <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
             Get in touch today for a fast, friendly service. Same-day appointments often available.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button asChild variant="hero" size="xl">
-              <Link to="/contact">Book Your EPC</Link>
+              <Link to="/contact">Book your EPC</Link>
             </Button>
             <Button asChild variant="hero-outline" size="xl">
-              <Link to="/pricing">View Pricing</Link>
+              <Link to="/pricing">View pricing</Link>
             </Button>
           </div>
         </div>

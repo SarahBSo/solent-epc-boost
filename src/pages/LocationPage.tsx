@@ -43,8 +43,8 @@ const locationData: Record<string, LocationData> = {
     },
     intro: "Solent EPC provides reliable and accredited EPC assessments across Lymington. Whether you're selling, renting or updating compliance, we deliver quick turnaround and clear guidance every step of the way.",
     whyChoose: [
-      { icon: MapPin, title: "Local Assessor", description: "Based near Lymington" },
-      { icon: Clock, title: "Same-Day Certificates", description: "Fast turnaround" },
+      { icon: MapPin, title: "Local assessor", description: "Based near Lymington" },
+      { icon: Clock, title: "Same-day certificates", description: "Fast turnaround" },
       { icon: Shield, title: "Fixed Pricing", description: "Transparent costs" },
       { icon: Users, title: "Trusted Service", description: "By landlords and agents" },
     ],
@@ -74,7 +74,7 @@ const locationData: Record<string, LocationData> = {
     },
     intro: "If you need a reliable EPC in New Milton, Solent EPC offers flexible appointments, fixed pricing and fast turnaround times.",
     whyChoose: [
-      { icon: Clock, title: "Same-Day Certificates", description: "Fast delivery" },
+      { icon: Clock, title: "Same-day certificates", description: "Fast delivery" },
       { icon: Shield, title: "Accredited Assessor", description: "Friendly service" },
       { icon: Calendar, title: "Flexible Appointments", description: "To suit you" },
       { icon: Users, title: "Ideal for Agents", description: "Landlords welcome" },
@@ -89,7 +89,7 @@ const locationData: Record<string, LocationData> = {
     ],
     deliveryTime: "Most EPCs in New Milton are delivered within hours of the assessment and immediately ready for use in property listings.",
     areasCovered: ["New Milton", "Barton-on-Sea", "Ashley", "Walkford", "Bashley", "Wootton"],
-    ctaTitle: "Book Your EPC in New Milton Today",
+    ctaTitle: "Book your EPC in New Milton Today",
     seo: {
       title: "EPC in New Milton | Accredited EPC Assessor | Solent EPC",
       description: "Need an EPC in New Milton or Barton-on-Sea? Solent EPC provides fast, friendly and accredited EPC certificates with same-day delivery. Get your quote today.",
@@ -165,7 +165,7 @@ const locationData: Record<string, LocationData> = {
     },
     intro: "If you're selling or renting a home in Bournemouth, Solent EPC delivers quick, compliant EPCs with no hassle.",
     whyChoose: [
-      { icon: Clock, title: "Same-Day Certificates", description: "Fast delivery" },
+      { icon: Clock, title: "Same-day certificates", description: "Fast delivery" },
       { icon: Shield, title: "Accredited Assessor", description: "Friendly service" },
       { icon: Home, title: "All Property Types", description: "Flats to houses" },
       { icon: Users, title: "Portfolio Friendly", description: "Ideal for landlords" },
@@ -196,7 +196,7 @@ const locationData: Record<string, LocationData> = {
     intro: "We assess cottages, forest homes, period properties and modern builds throughout Brockenhurst.",
     whyChoose: [
       { icon: MapPin, title: "Local Expertise", description: "New Forest specialist" },
-      { icon: Clock, title: "Same-Day Certificates", description: "Quick turnaround" },
+      { icon: Clock, title: "Same-day certificates", description: "Quick turnaround" },
       { icon: Shield, title: "Reliable Assessor", description: "Friendly service" },
       { icon: FileCheck, title: "Fixed Pricing", description: "Transparent costs" },
     ],
@@ -227,7 +227,7 @@ const locationData: Record<string, LocationData> = {
     intro: "Solent EPC provides reliable EPC assessments for homeowners and landlords in Sway. We understand the unique character of New Forest properties.",
     whyChoose: [
       { icon: MapPin, title: "Local Knowledge", description: "New Forest based" },
-      { icon: Clock, title: "Same-Day Certificates", description: "Fast turnaround" },
+      { icon: Clock, title: "Same-day certificates", description: "Fast turnaround" },
       { icon: Shield, title: "Fully Accredited", description: "DEA registered" },
       { icon: FileCheck, title: "Fixed Pricing", description: "No surprises" },
     ],
@@ -274,7 +274,7 @@ const locationData: Record<string, LocationData> = {
     },
     intro: "Solent EPC offers efficient EPC assessments in Totton with flexible appointments and fast certificate delivery.",
     whyChoose: [
-      { icon: Clock, title: "Same-Day Certificates", description: "Quick delivery" },
+      { icon: Clock, title: "Same-day certificates", description: "Quick delivery" },
       { icon: Calendar, title: "Flexible Booking", description: "Suits your schedule" },
       { icon: Shield, title: "Fully Accredited", description: "DEA registered" },
       { icon: FileCheck, title: "Fixed Pricing", description: "Transparent costs" },
@@ -299,7 +299,7 @@ const locationData: Record<string, LocationData> = {
     intro: "Solent EPC provides reliable EPC assessments throughout Hythe and the waterside area. Quick turnaround and clear guidance.",
     whyChoose: [
       { icon: MapPin, title: "Waterside Coverage", description: "Local assessor" },
-      { icon: Clock, title: "Same-Day Certificates", description: "Fast results" },
+      { icon: Clock, title: "Same-day certificates", description: "Fast results" },
       { icon: Shield, title: "Accredited & Insured", description: "Full peace of mind" },
       { icon: Users, title: "Agent Friendly", description: "Trusted service" },
     ],
@@ -323,7 +323,7 @@ const locationData: Record<string, LocationData> = {
     intro: "Solent EPC offers professional EPC assessments in Ringwood with flexible appointments and same-day certificate delivery.",
     whyChoose: [
       { icon: MapPin, title: "Local Service", description: "Quick response" },
-      { icon: Clock, title: "Same-Day Certificates", description: "Fast turnaround" },
+      { icon: Clock, title: "Same-day certificates", description: "Fast turnaround" },
       { icon: Shield, title: "Fully Accredited", description: "DEA registered" },
       { icon: FileCheck, title: "Fixed Pricing", description: "No hidden fees" },
     ],
@@ -347,7 +347,7 @@ const locationData: Record<string, LocationData> = {
     intro: "Solent EPC provides reliable EPC assessments for coastal homes in Milford-on-Sea. From seafront properties to village homes.",
     whyChoose: [
       { icon: MapPin, title: "Coastal Expertise", description: "Local knowledge" },
-      { icon: Clock, title: "Same-Day Certificates", description: "Quick delivery" },
+      { icon: Clock, title: "Same-day certificates", description: "Quick delivery" },
       { icon: Shield, title: "Accredited & Insured", description: "Full coverage" },
       { icon: Home, title: "All Property Types", description: "Sales and rentals" },
     ],
@@ -370,7 +370,7 @@ const locationData: Record<string, LocationData> = {
     },
     intro: "Solent EPC offers efficient EPC assessments throughout Eastleigh with flexible appointments and quick certificate delivery.",
     whyChoose: [
-      { icon: Clock, title: "Same-Day Certificates", description: "Fast turnaround" },
+      { icon: Clock, title: "Same-day certificates", description: "Fast turnaround" },
       { icon: Calendar, title: "Flexible Appointments", description: "Suits your schedule" },
       { icon: Shield, title: "Fully Accredited", description: "DEA registered" },
       { icon: Users, title: "Agent Friendly", description: "Portfolio discounts" },
@@ -395,7 +395,7 @@ const locationData: Record<string, LocationData> = {
     intro: "Solent EPC provides professional EPC assessments in Romsey. From period homes to modern builds, we assess all property types.",
     whyChoose: [
       { icon: MapPin, title: "Test Valley Coverage", description: "Local assessor" },
-      { icon: Clock, title: "Same-Day Certificates", description: "Quick results" },
+      { icon: Clock, title: "Same-day certificates", description: "Quick results" },
       { icon: Shield, title: "Accredited & Insured", description: "Full peace of mind" },
       { icon: FileCheck, title: "Fixed Pricing", description: "Transparent costs" },
     ],
@@ -419,7 +419,7 @@ const locationData: Record<string, LocationData> = {
     intro: "Solent EPC provides reliable EPC assessments throughout Southampton. From city centre flats to suburban family homes.",
     whyChoose: [
       { icon: Home, title: "All Property Types", description: "Flats to HMOs" },
-      { icon: Clock, title: "Same-Day Certificates", description: "Fast delivery" },
+      { icon: Clock, title: "Same-day certificates", description: "Fast delivery" },
       { icon: Shield, title: "Fully Accredited", description: "DEA registered" },
       { icon: Users, title: "Portfolio Friendly", description: "Landlord discounts" },
     ],
@@ -442,7 +442,7 @@ const locationData: Record<string, LocationData> = {
     },
     intro: "Solent EPC offers efficient EPC assessments throughout Poole. From harbour-side apartments to family homes.",
     whyChoose: [
-      { icon: Clock, title: "Same-Day Certificates", description: "Quick turnaround" },
+      { icon: Clock, title: "Same-day certificates", description: "Quick turnaround" },
       { icon: Shield, title: "Accredited Assessor", description: "Friendly service" },
       { icon: Home, title: "All Property Types", description: "Flats to houses" },
       { icon: Users, title: "Agent Friendly", description: "Trusted locally" },
@@ -467,7 +467,7 @@ const locationData: Record<string, LocationData> = {
     intro: "Solent EPC provides reliable EPC assessments in Ferndown with flexible appointments and quick certificate delivery.",
     whyChoose: [
       { icon: MapPin, title: "East Dorset Coverage", description: "Local assessor" },
-      { icon: Clock, title: "Same-Day Certificates", description: "Fast results" },
+      { icon: Clock, title: "Same-day certificates", description: "Fast results" },
       { icon: Shield, title: "Accredited & Insured", description: "Full peace of mind" },
       { icon: FileCheck, title: "Fixed Pricing", description: "No hidden fees" },
     ],
@@ -491,7 +491,7 @@ const locationData: Record<string, LocationData> = {
     intro: "Solent EPC provides professional EPC assessments in Wimborne. From period properties to modern builds.",
     whyChoose: [
       { icon: MapPin, title: "Local Service", description: "Quick response" },
-      { icon: Clock, title: "Same-Day Certificates", description: "Fast turnaround" },
+      { icon: Clock, title: "Same-day certificates", description: "Fast turnaround" },
       { icon: Shield, title: "Fully Accredited", description: "DEA registered" },
       { icon: Users, title: "Trusted Locally", description: "By agents and landlords" },
     ],
@@ -568,7 +568,7 @@ const LocationPage = () => {
                 <a href="#book">Get Quote</a>
               </Button>
               <Button asChild variant="hero-outline" size="xl">
-                <a href="tel:07803280068">Call for Availability</a>
+                <a href="tel:+447471571223">Call for Availability</a>
               </Button>
             </div>
           </div>
@@ -576,7 +576,7 @@ const LocationPage = () => {
       </section>
 
       {/* Intro Text Section */}
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-muted">
         <div className="container-section">
           <div className="max-w-3xl">
             <p className="text-lg text-foreground leading-relaxed">
@@ -594,7 +594,7 @@ const LocationPage = () => {
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {location.whyChoose.map((item) => (
-              <div key={item.title} className="bg-background rounded-xl p-6 shadow-card hover:shadow-card-hover transition-shadow">
+              <div key={item.title} className="bg-muted rounded-xl p-6 shadow-card hover:shadow-card-hover transition-shadow">
                 <item.icon className="w-10 h-10 text-primary mb-4" />
                 <h3 className="font-heading font-semibold text-accent mb-1">{item.title}</h3>
                 <p className="text-sm text-muted-foreground">{item.description}</p>
@@ -605,7 +605,7 @@ const LocationPage = () => {
       </section>
 
       {/* What We Check - List */}
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-muted">
         <div className="container-section">
           <div className="max-w-3xl">
             <h2 className="text-2xl sm:text-3xl font-heading font-bold text-accent mb-6">
@@ -644,11 +644,11 @@ const LocationPage = () => {
         </div>
       </section>
 
-      {/* Areas We Cover - Card Grid */}
-      <section className="section-padding bg-background">
+      {/* Areas we cover - Card Grid */}
+      <section className="section-padding bg-muted">
         <div className="container-section">
           <h2 className="text-2xl sm:text-3xl font-heading font-bold text-accent mb-6">
-            Areas We Cover in {location.name}
+            Areas we cover in {location.name}
           </h2>
           <div className="flex flex-wrap gap-3">
             {location.areasCovered.map((area) => (
@@ -673,7 +673,7 @@ const LocationPage = () => {
             <p className="text-primary-foreground/80 text-center mb-8">
               Fill in the form below and we'll get back to you to confirm your appointment.
             </p>
-            <div className="bg-background rounded-xl shadow-card overflow-hidden">
+            <div className="bg-muted rounded-xl shadow-card overflow-hidden">
               <iframe
                 src="https://www.propsys.uk/widget/form/c2pJWs3JiNu2v1o1S7b6"
                 style={{ width: "100%", height: "930px", border: "none", borderRadius: "3px" }}
@@ -700,7 +700,7 @@ const LocationPage = () => {
       <section className="section-padding bg-card">
         <div className="container-section text-center">
           <h2 className="text-xl font-heading font-bold text-accent mb-4">
-            Other Areas We Cover
+            Other Areas we cover
           </h2>
           <p className="text-muted-foreground mb-6">
             We also provide EPC assessments in Lymington, New Milton, Christchurch, Bournemouth, and more.

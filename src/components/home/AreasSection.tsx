@@ -25,7 +25,7 @@ export function AreasSection() {
       <div className="container-section">
         <div className="text-center mb-12">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-accent mb-4">
-            Areas We Cover
+            Areas we cover
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Based in the New Forest, we provide EPC assessments within 25 miles of Lymington, covering Hampshire and Dorset.
@@ -55,7 +55,7 @@ export function AreasSection() {
                 <Link
                   key={town.slug}
                   to={`/epc/${town.slug}`}
-                  className="group flex items-center gap-2 bg-background rounded-lg px-4 py-3 hover:bg-primary hover:text-primary-foreground transition-all duration-200 shadow-sm hover:shadow-card animate-fade-in"
+                  className="group flex items-center gap-2 bg-muted rounded-lg px-4 py-3 hover:bg-primary hover:text-primary-foreground transition-all duration-200 shadow-sm hover:shadow-card animate-fade-in"
                   style={{ animationDelay: `${index * 0.05}s` }}
                 >
                   <MapPin className="w-4 h-4 text-primary group-hover:text-primary-foreground transition-colors" />

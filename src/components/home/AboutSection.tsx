@@ -37,7 +37,7 @@ export function AboutSection() {
               Whether you're selling your home, letting a property or managing a portfolio, I'm here to make the EPC process as simple and stress-free as possible.
             </p>
             <Button asChild variant="hero" size="lg">
-              <Link to="/about">Learn More About Us</Link>
+              <Link to="/about">Learn more about us</Link>
             </Button>
           </div>
         </div>

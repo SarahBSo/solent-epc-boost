@@ -16,7 +16,7 @@ export function WhatIsEPCSection() {
           {/* Content */}
           <div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-accent mb-6">
-              What Is an EPC?
+              What is an EPC?
             </h2>
             <div className="space-y-4 text-foreground">
               <p>
@@ -36,9 +36,9 @@ export function WhatIsEPCSection() {
 
           {/* EPC Rating Graphic */}
           <div className="flex justify-center">
-            <div className="bg-background rounded-xl p-6 shadow-card">
+            <div className="bg-muted rounded-xl p-6 shadow-card">
               <h3 className="font-heading font-semibold text-center text-accent mb-4">
-                EPC Rating Scale
+                EPC rating scale
               </h3>
               <div className="space-y-2">
                 {ratings.map((rating, index) => (

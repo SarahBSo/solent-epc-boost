@@ -1,6 +1,6 @@
-import { Phone, Mail, Clock } from "lucide-react";
+import { Phone, Mail, Clock, MapPin, MessageCircle } from "lucide-react";
 import { useEffect } from "react";
-import elmhurstLogo from "@/assets/elmhurst-approved-logo.webp";
+import { contact } from "@/lib/contact";
 
 export function ContactSection() {
   useEffect(() => {
@@ -15,13 +15,13 @@ export function ContactSection() {
   }, []);
 
   return (
-    <section id="book" className="section-padding bg-background">
+    <section id="book" className="section-padding bg-muted">
       <div className="container-section">
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Form */}
           <div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-accent mb-4">
-              Book Your EPC
+              Book your EPC
             </h2>
             <p className="text-muted-foreground mb-8">
               Fill in the form below and we'll get back to you to confirm your appointment.
@@ -50,7 +50,7 @@ export function ContactSection() {
           {/* Contact Info */}
           <div className="lg:pl-8">
             <h3 className="font-heading font-semibold text-xl text-accent mb-6">
-              Get in Touch
+              Get in touch
             </h3>
             <div className="space-y-6">
               <div className="flex items-start gap-4">
@@ -58,10 +58,19 @@ export function ContactSection() {
                   <Phone className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <p className="font-medium text-accent">Call Us</p>
+                  <p className="font-medium text-accent">Call us</p>
                   <p className="text-muted-foreground">For same-day availability</p>
-                  <a href="tel:07803280068" className="text-primary font-semibold hover:underline">
-                    07803 280068
+                  <a href={contact.phoneHref} className="text-primary font-bold hover:underline">
+                    {contact.phoneDisplay}
+                  </a>
+                  <a
+                    href={contact.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ml-4 inline-flex items-center gap-1 text-primary font-bold hover:underline"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    WhatsApp
                   </a>
                 </div>
               </div>
@@ -71,10 +80,10 @@ export function ContactSection() {
                   <Mail className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <p className="font-medium text-accent">Email Us</p>
+                  <p className="font-medium text-accent">Email us</p>
                   <p className="text-muted-foreground">We aim to respond the same day</p>
-                  <a href="mailto:rick@solentcheck.co.uk" className="text-primary font-semibold hover:underline">
-                    rick@solentcheck.co.uk
+                  <a href={contact.emailHref} className="text-primary font-bold hover:underline">
+                    {contact.email}
                   </a>
                 </div>
               </div>
@@ -84,9 +93,18 @@ export function ContactSection() {
                   <Clock className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <p className="font-medium text-accent">Working Hours</p>
-                  <p className="text-muted-foreground">Monday – Saturday</p>
-                  <p className="text-foreground">9:00am – 6:00pm</p>
+                  <p className="font-medium text-accent">Working hours</p>
+                  <p className="text-muted-foreground">{contact.hours}</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <MapPin className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <p className="font-medium text-accent">Location</p>
+                  <p className="text-muted-foreground">{contact.location}</p>
                 </div>
               </div>
             </div>
@@ -110,21 +128,6 @@ export function ContactSection() {
                 <div className="bg-card rounded-lg px-4 py-3 shadow-sm">
                   <span className="text-sm font-medium text-accent">ABBE Level 3 Certificate</span>
                 </div>
-                <div className="bg-card rounded-lg px-4 py-3 shadow-sm">
-                  <span className="text-sm font-medium text-accent">Elmhurst Energy Trained</span>
-                </div>
-              </div>
-              {/* Elmhurst Approved Logo */}
-              <div className="mt-6">
-                <img 
-                  src={elmhurstLogo} 
-                  alt="Elmhurst Energy Approved Energy Assessor - Quality Promise Accredited Member" 
-                  className="h-16 w-auto"
-                  loading="lazy"
-                  decoding="async"
-                  width="140"
-                  height="64"
-                />
               </div>
             </div>
           </div>

@@ -42,12 +42,12 @@ const faqs = [
 
 export function FAQSection() {
   return (
-    <section className="section-padding bg-background">
+    <section className="section-padding bg-muted">
       <div className="container-section">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-accent mb-4">
-              Frequently Asked Questions
+              Frequently asked questions
             </h2>
             <p className="text-muted-foreground text-lg">
               Everything you need to know about getting an EPC.

@@ -17,6 +17,7 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         hero: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-button hover:shadow-lg active:scale-[0.98] text-base font-bold",
         "hero-outline": "border-2 border-accent bg-card text-accent hover:bg-accent hover:text-accent-foreground text-base font-bold",
+        fire: "bg-fire text-fire-foreground font-bold hover:bg-fire/90",
         nav: "text-foreground hover:text-primary font-medium bg-transparent",
       },
       size: {

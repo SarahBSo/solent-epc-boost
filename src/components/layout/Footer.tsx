@@ -1,67 +1,65 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin } from "lucide-react";
-import logo from "@/assets/solent-check-logo.png";
+import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Logo } from "@/components/Logo";
+import { contact } from "@/lib/contact";
 
-const footerLinks = {
-  services: [
-    { label: "EPC Services", href: "/services" },
-    { label: "EPC Consultancy", href: "/epc-consultancy" },
-    { label: "Commercial EPCs", href: "/pricing" },
-    { label: "Pricing", href: "/pricing" },
-  ],
-  areas: [
-    { label: "Lymington", href: "/epc-lymington" },
-    { label: "New Milton", href: "/epc-new-milton" },
-    { label: "Christchurch", href: "/epc-christchurch" },
-    { label: "Bournemouth", href: "/epc-bournemouth" },
-    { label: "View All Areas", href: "/areas" },
-  ],
-  company: [
-    { label: "About Us", href: "/about" },
-    { label: "Contact", href: "/contact" },
-    { label: "Book an EPC", href: "/contact" },
-  ],
-};
+const services = [
+  { label: "Commercial EPCs", href: "/commercial-epc" },
+  { label: "Conversions & refurbs", href: "/conversions-and-refurbs" },
+  { label: "Residential EPCs (Lymington)", href: "/residential-epc-lymington" },
+  { label: "Pricing", href: "/pricing" },
+];
+
+const areas = [
+  { label: "Lymington", href: "/epc/lymington" },
+  { label: "New Milton", href: "/epc/new-milton" },
+  { label: "Ringwood", href: "/epc/ringwood" },
+  { label: "Christchurch", href: "/epc/christchurch" },
+  { label: "Southampton", href: "/epc/southampton" },
+  { label: "View all areas", href: "/areas" },
+];
+
+const linkClass = "text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors";
+const contactClass = "flex items-center gap-2 text-sm text-primary-foreground/90 hover:text-primary-foreground transition-colors";
 
 export function Footer() {
   return (
-    <footer className="bg-accent text-accent-foreground">
+    <footer className="bg-primary text-primary-foreground">
       <div className="container-section py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-          {/* Brand */}
-          <div className="lg:col-span-1">
-            <Link to="/" className="flex items-center mb-4">
-              <img src={logo} alt="Solent EPC" className="h-10 w-auto" />
+          <div>
+            <Link to="/" aria-label="Solent EPC home" className="inline-flex mb-4">
+              <Logo />
             </Link>
-            <p className="text-accent-foreground/80 text-sm mb-4">
-              Your trusted local EPC assessor covering Hampshire, Dorset and the New Forest. Fast, friendly and fully accredited.
+            <p className="text-primary-foreground/80 text-sm mb-4">
+              Commercial EPCs across the New Forest, from the fire safety team at Solent Check.
             </p>
             <div className="space-y-2">
-              <a href="tel:07803280068" className="flex items-center gap-2 text-sm hover:text-primary transition-colors">
+              <a href={contact.phoneHref} className={contactClass}>
                 <Phone className="w-4 h-4" />
-                <span>07803 280068</span>
+                <span>{contact.phoneDisplay}</span>
               </a>
-              <a href="mailto:rick@solentcheck.co.uk" className="flex items-center gap-2 text-sm hover:text-primary transition-colors">
+              <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className={contactClass}>
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp</span>
+              </a>
+              <a href={contact.emailHref} className={contactClass}>
                 <Mail className="w-4 h-4" />
-                <span>rick@solentcheck.co.uk</span>
+                <span>{contact.email}</span>
               </a>
-              <div className="flex items-center gap-2 text-sm">
+              <div className="flex items-center gap-2 text-sm text-primary-foreground/90">
                 <MapPin className="w-4 h-4" />
-                <span>New Forest, Hampshire</span>
+                <span>{contact.locationShort}</span>
               </div>
             </div>
           </div>
 
-          {/* Services */}
           <div>
-            <h4 className="font-heading font-semibold text-base mb-4">Services</h4>
+            <h2 className="font-heading font-bold text-base text-primary-foreground mb-4">Services</h2>
             <ul className="space-y-2">
-              {footerLinks.services.map((link) => (
+              {services.map((link) => (
                 <li key={link.label}>
-                  <Link
-                    to={link.href}
-                    className="text-sm text-accent-foreground/80 hover:text-primary transition-colors"
-                  >
+                  <Link to={link.href} className={linkClass}>
                     {link.label}
                   </Link>
                 </li>
@@ -69,16 +67,12 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Areas */}
           <div>
-            <h4 className="font-heading font-semibold text-base mb-4">Areas We Cover</h4>
+            <h2 className="font-heading font-bold text-base text-primary-foreground mb-4">Areas</h2>
             <ul className="space-y-2">
-              {footerLinks.areas.map((link) => (
+              {areas.map((link) => (
                 <li key={link.label}>
-                  <Link
-                    to={link.href}
-                    className="text-sm text-accent-foreground/80 hover:text-primary transition-colors"
-                  >
+                  <Link to={link.href} className={linkClass}>
                     {link.label}
                   </Link>
                 </li>
@@ -86,53 +80,34 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Company */}
           <div>
-            <h4 className="font-heading font-semibold text-base mb-4">Company</h4>
-            <ul className="space-y-2">
-              {footerLinks.company.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    to={link.href}
-                    className="text-sm text-accent-foreground/80 hover:text-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <h2 className="font-heading font-bold text-base text-primary-foreground mb-4">Fire safety</h2>
+            <div className="border-l-4 border-fire pl-4">
+              <p className="text-sm text-primary-foreground/80 mb-3">
+                Need a fire risk assessment? Solent Check is our fire safety side.
+              </p>
+              <a
+                href={contact.solentCheckUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-bold text-primary-foreground underline underline-offset-4 hover:text-primary-foreground/80 transition-colors"
+              >
+                www.solentcheck.co.uk
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="mt-12 pt-8 border-t border-accent-foreground/20">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-accent-foreground/70">
-              © 2026 Solent EPC. All rights reserved.
-            </p>
-            <div className="flex items-center gap-4">
-              <Link to="/privacy-policy" className="text-sm text-accent-foreground/70 hover:text-primary transition-colors">
-                Privacy Policy
-              </Link>
-              <Link to="/cookie-policy" className="text-sm text-accent-foreground/70 hover:text-primary transition-colors">
-                Cookie Policy
-              </Link>
-            </div>
+        <div className="mt-12 pt-8 border-t border-primary-foreground/20 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-primary-foreground/70">© Solent EPC 2026. A Solent Check service.</p>
+          <div className="flex items-center gap-4">
+            <Link to="/privacy-policy" className={linkClass}>
+              Privacy policy
+            </Link>
+            <Link to="/cookie-policy" className={linkClass}>
+              Cookie policy
+            </Link>
           </div>
-          <p className="text-sm text-accent-foreground/70 text-center mt-4">
-            Accredited Domestic Energy Assessor • Fully Insured • DBS Checked
-          </p>
-          <p className="text-sm text-accent-foreground/70 text-center mt-2">
-            Sister company:{" "}
-            <a
-              href="https://solentcheck.co.uk"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-primary transition-colors underline"
-            >
-              Solent Check – Fire &amp; Property Compliance FRA
-            </a>
-          </p>
         </div>
       </div>
     </footer>

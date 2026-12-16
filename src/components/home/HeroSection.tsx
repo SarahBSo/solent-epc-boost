@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Clock, Shield, Award, Users, Home, Building2 } from "lucide-react";
 import heroImage from "@/assets/hero-epc-assessor.webp";
-import elmhurstLogo from "@/assets/elmhurst-approved-logo.webp";
+import { contact } from "@/lib/contact";
 
 const usps = [
   { icon: Clock, text: "Same-Day Appointments" },
@@ -21,7 +21,7 @@ export function HeroSection() {
           {/* Content */}
           <div className="order-2 lg:order-1">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-heading font-bold text-accent leading-tight mb-4 animate-fade-in">
-              Your Local EPC Assessor – <span className="text-primary">Solent EPC</span>
+              Your local EPC assessor, <span className="text-primary">Solent EPC</span>
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
               Fast, friendly and accredited EPCs across the New Forest, Hampshire & Dorset.
@@ -46,25 +46,13 @@ export function HeroSection() {
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row flex-wrap gap-3 animate-fade-in" style={{ animationDelay: "0.5s" }}>
               <Button asChild variant="hero" size="xl">
-                <Link to="/contact">Book Your EPC</Link>
+                <Link to="/contact">Get a quote</Link>
               </Button>
               <Button asChild variant="hero-outline" size="xl">
-                <a href="tel:07803280068">Call for Today's Availability</a>
+                <a href={contact.phoneHref}>Call {contact.phoneDisplay}</a>
               </Button>
             </div>
 
-            {/* Elmhurst Approved Logo */}
-            <div className="mt-6 animate-fade-in" style={{ animationDelay: "0.6s" }}>
-              <img 
-                src={elmhurstLogo} 
-                alt="Elmhurst Energy Approved Energy Assessor - Quality Promise Accredited Member" 
-                className="h-14 w-auto"
-                loading="lazy"
-                decoding="async"
-                width="120"
-                height="56"
-              />
-            </div>
 
             <div className="mt-4 animate-fade-in" style={{ animationDelay: "0.65s" }}>
               <p className="text-sm text-muted-foreground">

@@ -3,12 +3,12 @@ import { MapPin, Shield, Award, Clock, PoundSterling, Heart } from "lucide-react
 const benefits = [
   {
     icon: MapPin,
-    title: "Local New Forest Assessor",
+    title: "Local New Forest assessor",
     description: "Based near Lymington, we know the area and can get to you quickly.",
   },
   {
     icon: Shield,
-    title: "Fully Insured",
+    title: "Fully insured",
     description: "Complete peace of mind with comprehensive professional indemnity cover.",
   },
   {
@@ -18,28 +18,28 @@ const benefits = [
   },
   {
     icon: Clock,
-    title: "Same-Day Certificates",
+    title: "Same-day certificates",
     description: "Most EPCs delivered within hours of the assessment being completed.",
   },
   {
     icon: PoundSterling,
-    title: "Clear, Fixed Pricing",
+    title: "Clear, fixed pricing",
     description: "No hidden fees or surprises. The price we quote is the price you pay.",
   },
   {
     icon: Heart,
-    title: "Friendly, No-Nonsense Service",
+    title: "Friendly, no-nonsense service",
     description: "Professional but personable. We explain everything clearly.",
   },
 ];
 
 export function WhyChooseUsSection() {
   return (
-    <section className="section-padding bg-background">
+    <section className="section-padding bg-muted">
       <div className="container-section">
         <div className="text-center mb-12">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-accent mb-4">
-            Why Choose Solent EPC?
+            Why choose Solent EPC?
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Trusted by estate agents, letting agents and landlords across Hampshire and Dorset.

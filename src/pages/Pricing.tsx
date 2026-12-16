@@ -45,7 +45,7 @@ const pricingTiers = [
     ],
   },
   {
-    title: "Agent Packages",
+    title: "Agent packages",
     price: "Contact for pricing",
     description: "Discounted rates for estate agents and letting agents with regular bookings.",
     features: [
@@ -63,7 +63,7 @@ const Pricing = () => {
     <Layout>
       <Helmet>
         <title>EPC Pricing | Affordable Energy Certificates | Solent EPC</title>
-        <meta name="description" content="Transparent EPC pricing from £85. No hidden fees. Same-day certificates included. Discounts for estate agents and letting agents." />
+        <meta name="description" content="Clear EPC pricing from £85. No hidden fees. Same-day certificates included. Discounts for estate agents and letting agents." />
         <link rel="canonical" href="https://solentepc.co.uk/pricing" />
       </Helmet>
 
@@ -71,7 +71,7 @@ const Pricing = () => {
       <section className="section-padding bg-card">
         <div className="container-section text-center">
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-accent mb-6">
-            Simple, Transparent Pricing
+            Simple, clear pricing
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             No hidden fees. The price we quote is the price you pay. Same-day certificates included.
@@ -80,7 +80,7 @@ const Pricing = () => {
       </section>
 
       {/* Pricing Cards */}
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-muted">
         <div className="container-section">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto items-stretch">
             {pricingTiers.map((tier) => (
@@ -98,7 +98,7 @@ const Pricing = () => {
                   </span>
                 )}
                 <h2 className="font-heading font-semibold text-xl mb-2">{tier.title}</h2>
-                {tier.title === "Agent Packages" ? (
+                {tier.title === "Agent packages" ? (
                   <p className={`text-lg font-medium mb-2 ${tier.highlighted ? "text-primary-foreground" : "text-foreground"}`}>
                     {tier.price}
                   </p>
@@ -122,7 +122,7 @@ const Pricing = () => {
                   className="w-full mt-auto"
                   size="lg"
                 >
-                  <Link to="/contact">{tier.title === "Agent Packages" ? "Get in Touch" : "Book Now"}</Link>
+                  <Link to="/contact">{tier.title === "Agent packages" ? "Get in touch" : "Book Now"}</Link>
                 </Button>
               </div>
             ))}
@@ -135,7 +135,7 @@ const Pricing = () => {
         <div className="container-section">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-2xl sm:text-3xl font-heading font-bold text-accent mb-6">
-              What's Included in Every EPC
+              What's included in every EPC
             </h2>
             <div className="grid sm:grid-cols-2 gap-4 text-left">
               {[
@@ -148,7 +148,7 @@ const Pricing = () => {
                 "PDF copy emailed directly",
                 "No hidden fees or charges",
               ].map((item) => (
-                <div key={item} className="flex items-center gap-3 bg-background rounded-lg p-4">
+                <div key={item} className="flex items-center gap-3 bg-muted rounded-lg p-4">
                   <Check className="w-5 h-5 text-secondary flex-shrink-0" />
                   <span className="text-sm font-medium text-foreground">{item}</span>
                 </div>

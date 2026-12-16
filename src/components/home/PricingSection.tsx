@@ -27,7 +27,7 @@ const pricingOptions = [
     highlighted: true,
   },
   {
-    title: "Agent Packages",
+    title: "Agent packages",
     price: "Discounted",
     description: "For estate and letting agents",
     features: [
@@ -56,7 +56,7 @@ export function PricingSection() {
       <div className="container-section">
         <div className="text-center mb-12">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-accent-foreground mb-4">
-            Simple, Transparent Pricing
+            Simple, clear pricing
           </h2>
           <p className="text-accent-foreground/80 text-lg max-w-2xl mx-auto">
             No hidden fees. The price we quote is the price you pay.

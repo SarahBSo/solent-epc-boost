@@ -21,12 +21,12 @@ const featureImages = [
 const audiences = [
   {
     icon: Building2,
-    title: "Estate Agents",
+    title: "Estate agents",
     description: "Fast EPCs for new listings. We understand your timelines and deliver quickly so you can get properties on the market.",
   },
   {
     icon: KeyRound,
-    title: "Letting Agents",
+    title: "Letting agents",
     description: "Bulk bookings with reliable availability. Partner with us for consistent, quality assessments across your portfolio.",
   },
   {
@@ -36,23 +36,23 @@ const audiences = [
   },
   {
     icon: TrendingUp,
-    title: "Home Movers",
+    title: "Home movers",
     description: "Quick certificates so your listing can go live. We work around your schedule to make selling stress-free.",
   },
   {
     icon: Briefcase,
-    title: "Commercial Properties",
+    title: "Commercial properties",
     description: "Commercial EPCs for shops, offices, industrial units and mixed-use premises. Required for sale, new tenancy or major refurbishment.",
   },
 ];
 
 export function WhoWeHelpSection() {
   return (
-    <section className="section-padding bg-background">
+    <section className="section-padding bg-muted">
       <div className="container-section">
         <div className="text-center mb-12">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-accent mb-4">
-            Who We Help
+            Who we help
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Whether you're selling, renting or managing properties, we make getting an EPC simple.
