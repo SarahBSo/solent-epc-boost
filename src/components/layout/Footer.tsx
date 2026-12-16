@@ -8,6 +8,7 @@ const services = [
   { label: "Conversions & refurbs", href: "/conversions-and-refurbs" },
   { label: "Residential EPCs (Lymington)", href: "/residential-epc-lymington" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const areas = [

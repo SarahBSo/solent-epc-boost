@@ -19,8 +19,9 @@
     --primary-foreground: 0 0% 100%;
 
     /* EPC Green Secondary */
-    --secondary: 164 100% 34%; /* #00AD8E */
+    --secondary: 169 100% 34%; /* #00AD8E */
     --secondary-foreground: 0 0% 100%;
+    --secondary-dark: 169 100% 30%; /* #009B7F, hover for green buttons */
 
     /* Navy Accent */
     --accent: 213 74% 15%; /* #0A2342 */
