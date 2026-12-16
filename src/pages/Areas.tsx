@@ -34,8 +34,8 @@ const Areas = () => {
   return (
     <Layout>
       <Helmet>
-        <title>Areas we cover | EPC Assessments Hampshire & Dorset | Solent EPC</title>
-        <meta name="description" content="EPC assessments covering the New Forest, Hampshire and Dorset. 25-mile radius from Lymington including Bournemouth, Christchurch, Southampton and more." />
+        <title>Commercial EPCs in Hampshire and Dorset | Areas we cover | Solent EPC</title>
+        <meta name="description" content="Commercial EPCs across the New Forest and nearby towns in Hampshire and Dorset, from our base in Lymington. Residential EPCs in Lymington only." />
         <link rel="canonical" href="https://solentepc.co.uk/areas" />
       </Helmet>
 
@@ -46,7 +46,7 @@ const Areas = () => {
             Areas we cover
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-            Based in the New Forest, we provide EPC assessments within a 25-mile radius of Lymington, covering Hampshire and Dorset.
+            We're based in Lymington and do commercial EPCs across the New Forest and the nearby towns in Hampshire and Dorset. Residential EPCs are Lymington only.
           </p>
 
           {/* Map */}
@@ -128,7 +128,7 @@ const Areas = () => {
           {/* CTA */}
           <div className="text-center">
             <p className="text-muted-foreground mb-4">
-              Don't see your area? We may still be able to help.
+              Somewhere else nearby? Ask us.
             </p>
             <Button asChild variant="hero" size="lg">
               <Link to="/contact">Get in touch</Link>

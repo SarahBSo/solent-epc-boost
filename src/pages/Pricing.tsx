@@ -8,53 +8,33 @@ import { Helmet } from "react-helmet-async";
 
 const pricingTiers = [
   {
-    title: "Standard EPC",
-    price: "From £85",
-    description: "For home sellers and buyers needing an EPC for their sale or purchase.",
+    title: "Commercial EPC",
+    price: "From £235 plus VAT",
     features: [
-      "Full property assessment",
-      "Same-day certificate delivery available",
-      "Lodged on official EPC register",
-      "10-year certificate validity",
-      "Energy improvement recommendations",
-    ],
-  },
-  {
-    title: "Rental EPC",
-    price: "From £85",
-    description: "For landlords ensuring compliance with minimum energy efficiency standards.",
-    features: [
-      "Compliance-focused assessment",
-      "Same-day certificate delivery available",
-      "Lodged on official EPC register",
-      "Minimum rating verification",
-      "Improvement advice for better ratings",
+      "Priced on floor area and use",
+      "Fixed quote before we book",
+      "Lodged on the government register",
+      "Valid for 10 years",
     ],
     highlighted: true,
   },
   {
-    title: "Commercial EPC",
-    price: "From £235 plus VAT",
-    description: "For commercial property owners for new tenancies, sale or refinance.",
+    title: "EPC and fire risk assessment",
+    price: "Quote on request",
     features: [
-      "Full property assessment",
-      "Same-day certificate delivery available",
-      "Lodged on official EPC register",
-      "10-year certificate validity",
-      "Energy improvement recommendations",
+      "For conversions, refurbs, fit-outs and new lettings",
+      "One contact for both",
     ],
   },
   {
-    title: "Agent packages",
-    price: "Contact for pricing",
-    description: "Discounted rates for estate agents and letting agents with regular bookings.",
-    features: [
-      "Volume-based discounts",
-      "Priority scheduling",
-      "Dedicated account support",
-      "Flexible monthly invoicing",
-      "Fast turnaround guaranteed",
-    ],
+    title: "Display energy certificate",
+    price: "Quote on request",
+    features: [],
+  },
+  {
+    title: "Residential EPC, Lymington only",
+    price: "From £85 including VAT",
+    features: ["Depending on the number of bedrooms"],
   },
 ];
 
@@ -62,8 +42,8 @@ const Pricing = () => {
   return (
     <Layout>
       <Helmet>
-        <title>EPC Pricing | Affordable Energy Certificates | Solent EPC</title>
-        <meta name="description" content="Clear EPC pricing from £85. No hidden fees. Same-day certificates included. Discounts for estate agents and letting agents." />
+        <title>Commercial EPC prices from £235 | Solent EPC</title>
+        <meta name="description" content="Commercial EPCs from £235 plus VAT, priced on floor area and use. EPC and fire risk assessment packages for building projects. Residential EPCs in Lymington from £85." />
         <link rel="canonical" href="https://solentepc.co.uk/pricing" />
       </Helmet>
 
@@ -71,10 +51,10 @@ const Pricing = () => {
       <section className="section-padding bg-card">
         <div className="container-section text-center">
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-accent mb-6">
-            Simple, clear pricing
+            Pricing
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            No hidden fees. The price we quote is the price you pay. Same-day certificates included.
+            Every commercial job gets a fixed quote before we book.
           </p>
         </div>
       </section>
@@ -86,32 +66,16 @@ const Pricing = () => {
             {pricingTiers.map((tier) => (
               <div
                 key={tier.title}
-                className={`rounded-xl p-6 flex flex-col ${
-                  tier.highlighted
-                    ? "bg-primary text-primary-foreground ring-4 ring-secondary/50"
-                    : "bg-card text-card-foreground shadow-card"
+                className={`rounded-xl p-6 flex flex-col bg-card text-card-foreground shadow-card ${
+                  tier.highlighted ? "ring-4 ring-secondary" : ""
                 }`}
               >
-                {tier.highlighted && (
-                  <span className="inline-block bg-secondary text-secondary-foreground text-xs font-bold px-3 py-1 rounded-full mb-4 w-fit">
-                    Most Popular
-                  </span>
-                )}
                 <h2 className="font-heading font-semibold text-xl mb-2">{tier.title}</h2>
-                {tier.title === "Agent packages" ? (
-                  <p className={`text-lg font-medium mb-2 ${tier.highlighted ? "text-primary-foreground" : "text-foreground"}`}>
-                    {tier.price}
-                  </p>
-                ) : (
-                  <p className="text-4xl font-heading font-bold mb-2">{tier.price}</p>
-                )}
-                <p className={`text-sm mb-6 ${tier.highlighted ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
-                  {tier.description}
-                </p>
+                <p className="text-2xl font-heading font-bold mb-6">{tier.price}</p>
                 <ul className="space-y-3 mb-6 flex-grow">
                   {tier.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2 text-sm">
-                      <Check className={`w-5 h-5 flex-shrink-0 ${tier.highlighted ? "text-secondary" : "text-secondary"}`} />
+                      <Check className="w-5 h-5 flex-shrink-0 text-secondary" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -122,38 +86,10 @@ const Pricing = () => {
                   className="w-full mt-auto"
                   size="lg"
                 >
-                  <Link to="/contact">{tier.title === "Agent packages" ? "Get in touch" : "Book Now"}</Link>
+                  <Link to="/contact">Get a quote</Link>
                 </Button>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* What's Included */}
-      <section className="section-padding bg-card">
-        <div className="container-section">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-2xl sm:text-3xl font-heading font-bold text-accent mb-6">
-              What's included in every EPC
-            </h2>
-            <div className="grid sm:grid-cols-2 gap-4 text-left">
-              {[
-                "Full property assessment (20-40 mins)",
-                "Professional, accredited assessor",
-                "Same-day certificate delivery available",
-                "Lodged on official EPC register",
-                "10-year certificate validity",
-                "Energy improvement recommendations",
-                "PDF copy emailed directly",
-                "No hidden fees or charges",
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-3 bg-muted rounded-lg p-4">
-                  <Check className="w-5 h-5 text-secondary flex-shrink-0" />
-                  <span className="text-sm font-medium text-foreground">{item}</span>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>

@@ -1,8 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
-import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
-import { Shield, Award, MapPin, Heart } from "lucide-react";
 import { ContactSection } from "@/components/home/ContactSection";
+import { accreditations } from "@/components/FireSafetyBlock";
+import { contact } from "@/lib/contact";
 import { Helmet } from "react-helmet-async";
 import storyImage from "@/assets/assessor-arriving-property.webp";
 
@@ -10,111 +9,68 @@ const About = () => {
   return (
     <Layout>
       <Helmet>
-        <title>About Us | Your Local EPC Assessor | Solent EPC</title>
-        <meta name="description" content="Solent EPC is a friendly, family-run energy assessment service based in the New Forest. Fully accredited and insured. Learn more about us." />
+        <title>About Solent EPC | A Solent Check service in Lymington</title>
+        <meta name="description" content="Solent EPC is part of Solent Check, a fire safety company in Lymington. Commercial EPCs across the New Forest, with fire risk assessments for building projects." />
         <link rel="canonical" href="https://solentepc.co.uk/about" />
       </Helmet>
 
-      {/* Hero */}
       <section className="section-padding bg-card">
         <div className="container-section">
-          <div className="max-w-3xl">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-accent mb-6">
-              About Solent EPC
-            </h1>
-            <p className="text-xl text-muted-foreground">
-              A friendly, family-run energy assessment service based in the New Forest.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Story */}
-      <section className="section-padding bg-muted">
-        <div className="container-section">
           <div className="max-w-5xl mx-auto grid lg:grid-cols-5 gap-10 items-start">
-            <div className="lg:col-span-2">
-              <div className="rounded-xl overflow-hidden shadow-card-hover aspect-[3/4] sticky top-24">
+            <div className="lg:col-span-2 order-2 lg:order-1">
+              <div className="rounded-xl overflow-hidden shadow-card-hover aspect-[3/4] max-w-md mx-auto lg:sticky lg:top-24">
                 <img
                   src={storyImage}
-                  alt="Rick from Solent EPC arriving at a property in the New Forest to carry out an EPC assessment"
+                  alt="Rick from Solent EPC arriving at a building in the New Forest for an assessment"
                   className="w-full h-full object-cover"
-                  loading="lazy"
                   decoding="async"
                   width="1200"
                   height="1600"
                 />
               </div>
             </div>
-            <div className="lg:col-span-3">
-              <h2 className="text-2xl sm:text-3xl font-heading font-bold text-accent mb-6">
-                Our story
-              </h2>
+            <div className="lg:col-span-3 order-1 lg:order-2">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-accent mb-6">
+                About Solent EPC
+              </h1>
               <div className="space-y-4 text-foreground">
-                <p>
-                  I'm Rick, an accredited Domestic Energy Assessor based near Lymington in the New Forest. I set up Solent EPC with a simple goal: to provide fast, professional EPC assessments without the fuss — turning up on time, explaining everything clearly, and getting your certificate to you the same day.
+                <p className="text-lg">
+                  Solent EPC is part of Solent Check, a fire safety company in Lymington run by Rick and Sarah Blaney.
                 </p>
                 <p>
-                  I know the local property market well, and I work with home sellers, landlords, letting agents and estate agents across Hampshire and Dorset. Whether it's a single rental flat or a busy agent's portfolio, I treat every job the same — professionally and without unnecessary jargon.
+                  We started Solent Check after years of looking after fire safety for our own property: HMOs, conversions, commercial units and buy-to-lets. We've owned and managed property since 2015, so we read a building the way an owner does.
                 </p>
                 <p>
-                  As a fully accredited assessor registered on the official EPC register, you can be confident your certificate will be accurate, compliant, and delivered when you need it.
+                  We do commercial EPCs across the New Forest and the nearby towns, and you have one contact from quote to certificate. Rick also carries out residential EPCs in Lymington and is a registered fire risk assessor.
+                </p>
+                <p>
+                  What we care about: turning up when we say we will, explaining things plainly, and getting your paperwork back to you without chasing.
                 </p>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Credentials */}
-      <section className="section-padding bg-card">
-        <div className="container-section">
-          <h2 className="text-2xl sm:text-3xl font-heading font-bold text-accent mb-8 text-center">
-            Accreditation & insurance
-          </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            {[
-              { icon: Award, title: "Accredited DEA", desc: "Registered Domestic Energy Assessor on the official government register" },
-              { icon: Shield, title: "Fully insured", desc: "Comprehensive professional indemnity and public liability insurance" },
-              { icon: MapPin, title: "Local assessor", desc: "Based in the New Forest, covering a 25-mile radius" },
-              { icon: Heart, title: "Friendly service", desc: "Professional but personable – we explain everything clearly" },
-            ].map((item) => (
-              <div key={item.title} className="text-center">
-                <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                  <item.icon className="w-8 h-8 text-primary" />
-                </div>
-                <h3 className="font-heading font-semibold text-accent mb-2">{item.title}</h3>
-                <p className="text-sm text-muted-foreground">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-          
-          {/* Accreditation Details */}
-          <div className="mt-8 text-center">
-            <div className="inline-block bg-muted rounded-lg px-6 py-4 shadow-sm">
-              <p className="text-sm text-muted-foreground mb-1">Accreditation Scheme: <span className="font-medium text-accent">Elmhurst Energy Systems Ltd</span></p>
-              <p className="text-sm text-muted-foreground">Assessor's ID: <span className="font-medium text-accent">EES/035599</span></p>
-            </div>
-          </div>
-        </div>
-      </section>
+              <ul className="flex flex-wrap gap-2 mt-8">
+                {accreditations.map((item) => (
+                  <li
+                    key={item}
+                    className="inline-flex items-center gap-2 bg-muted rounded-full px-3 py-1 text-xs text-accent"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-fire" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
 
-      {/* CTA */}
-      <section className="section-padding bg-muted">
-        <div className="container-section text-center">
-          <h2 className="text-2xl sm:text-3xl font-heading font-bold text-accent mb-4">
-            Ready to Book your EPC?
-          </h2>
-          <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-            Get in touch today for a fast, friendly service. Same-day appointments often available.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild variant="hero" size="xl">
-              <Link to="/contact">Book your EPC</Link>
-            </Button>
-            <Button asChild variant="hero-outline" size="xl">
-              <Link to="/pricing">View pricing</Link>
-            </Button>
+              <p className="mt-6">
+                <a
+                  href={contact.solentCheckUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent font-bold underline underline-offset-4 hover:no-underline"
+                >
+                  Our fire safety work: solentcheck.co.uk
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </section>
