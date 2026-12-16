@@ -108,28 +108,6 @@ export function ContactSection() {
                 </div>
               </div>
             </div>
-
-            {/* Trust badges */}
-            <div className="mt-10 pt-8 border-t border-border">
-              <p className="text-sm text-muted-foreground mb-4">Trusted & Accredited</p>
-              <div className="flex flex-wrap gap-4">
-                <div className="bg-card rounded-lg px-4 py-3 shadow-sm">
-                  <span className="text-sm font-medium text-accent">Accredited DEA</span>
-                </div>
-                <div className="bg-card rounded-lg px-4 py-3 shadow-sm">
-                  <span className="text-sm font-medium text-accent">Fully Insured</span>
-                </div>
-                <div className="bg-card rounded-lg px-4 py-3 shadow-sm">
-                  <span className="text-sm font-medium text-accent">DBS Checked</span>
-                </div>
-                <div className="bg-card rounded-lg px-4 py-3 shadow-sm">
-                  <span className="text-sm font-medium text-accent">Official EPC Register</span>
-                </div>
-                <div className="bg-card rounded-lg px-4 py-3 shadow-sm">
-                  <span className="text-sm font-medium text-accent">ABBE Level 3 Certificate</span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
